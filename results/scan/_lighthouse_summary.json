@@ -1,10 +1,10 @@
 {
-  "base": "http://localhost:5173",
-  "run_at": "2026-12-03T10:36:12.178Z",
+  "base": "https://michaelyi07.github.io/member-space-a11y-audit",
+  "run_at": "2026-12-03T11:15:44.674Z",
   "pages": [
     {
       "page": "members",
-      "url": "http://localhost:5173/#/members",
+      "url": "https://michaelyi07.github.io/member-space-a11y-audit/#/members",
       "lighthouse_version": "12.8.2",
       "chrome_version": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
       "accessibility_score": 0.91,
@@ -15,7 +15,7 @@
     },
     {
       "page": "member-360",
-      "url": "http://localhost:5173/#/member-360",
+      "url": "https://michaelyi07.github.io/member-space-a11y-audit/#/member-360",
       "lighthouse_version": "12.8.2",
       "chrome_version": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
       "accessibility_score": 0.9,
@@ -26,7 +26,7 @@
     },
     {
       "page": "sop-exec",
-      "url": "http://localhost:5173/#/sop-exec",
+      "url": "https://michaelyi07.github.io/member-space-a11y-audit/#/sop-exec",
       "lighthouse_version": "12.8.2",
       "chrome_version": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
       "accessibility_score": 0.9,
@@ -37,7 +37,7 @@
     },
     {
       "page": "opportunity-kanban",
-      "url": "http://localhost:5173/#/opportunity-kanban",
+      "url": "https://michaelyi07.github.io/member-space-a11y-audit/#/opportunity-kanban",
       "lighthouse_version": "12.8.2",
       "chrome_version": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
       "accessibility_score": 0.88,
@@ -49,7 +49,7 @@
     },
     {
       "page": "bd-funnel",
-      "url": "http://localhost:5173/#/bd-funnel",
+      "url": "https://michaelyi07.github.io/member-space-a11y-audit/#/bd-funnel",
       "lighthouse_version": "12.8.2",
       "chrome_version": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
       "accessibility_score": 0.9,
@@ -60,7 +60,7 @@
     },
     {
       "page": "quotation",
-      "url": "http://localhost:5173/#/quotation",
+      "url": "https://michaelyi07.github.io/member-space-a11y-audit/#/quotation",
       "lighthouse_version": "12.8.2",
       "chrome_version": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
       "accessibility_score": 0.91,
@@ -71,7 +71,7 @@
     },
     {
       "page": "room-status",
-      "url": "http://localhost:5173/#/room-status",
+      "url": "https://michaelyi07.github.io/member-space-a11y-audit/#/room-status",
       "lighthouse_version": "12.8.2",
       "chrome_version": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
       "accessibility_score": 0.9,
@@ -82,7 +82,7 @@
     },
     {
       "page": "dashboard",
-      "url": "http://localhost:5173/#/dashboard",
+      "url": "https://michaelyi07.github.io/member-space-a11y-audit/#/dashboard",
       "lighthouse_version": "12.8.2",
       "chrome_version": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
       "accessibility_score": 0.9,
@@ -93,7 +93,7 @@
     },
     {
       "page": "settings",
-      "url": "http://localhost:5173/#/settings",
+      "url": "https://michaelyi07.github.io/member-space-a11y-audit/#/settings",
       "lighthouse_version": "12.8.2",
       "chrome_version": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
       "accessibility_score": 0.9,
@@ -104,7 +104,7 @@
     },
     {
       "page": "messages",
-      "url": "http://localhost:5173/#/messages",
+      "url": "https://michaelyi07.github.io/member-space-a11y-audit/#/messages",
       "lighthouse_version": "12.8.2",
       "chrome_version": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
       "accessibility_score": 0.9,

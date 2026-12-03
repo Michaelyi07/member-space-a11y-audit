@@ -1,6 +1,6 @@
 # 问题清单 · WCAG 2.1 AA 无障碍审计（10 个员工工作台关键页）
 
-> 订单：#3233【S4-UAT-014】会员空间平台 · 工作台无障碍检查：对比度与键盘操作
+> 工单主题：会员空间平台 · 工作台无障碍检查（对比度与键盘操作）｜交付形态：审计报告 + 逐页扫描结果 + 问题清单
 > 被测对象：`workbench/`（React + TypeScript + TDesign 的 mock 工作台，按订单【Dependencies】S2-WB 允许的 stub/mock 方式构建）
 > 审计日期：2026-12-03｜工具：axe-core 4.14.1（@axe-core/playwright 4.14.1）+ Chromium（Playwright channel=chrome）+ Chrome 无障碍树（CDP Accessibility.getFullAXTree）
 > 等级口径：Critical / Serious / Moderate / Minor 沿用 axe impact 语义；人工走查发现按 WCAG 后果分级并在「发现方式」列标明。

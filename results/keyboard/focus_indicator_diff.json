@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-03T10:36:42.955Z",
+  "run_at": "2026-12-03T11:16:31.342Z",
   "note": "keyboard Tab focus before/after computed-style diff",
   "results": [
     {
@@ -57,39 +57,6 @@
         "cls": "t-button t-button--theme-default t-button--variant-outline",
         "outlineStyle": "none",
         "outlineWidth": "3px",
-        "outlineColor": "rgb(255, 255, 255)",
-        "boxShadow": "none",
-        "borderColor": "rgb(20, 86, 240)",
-        "borderWidth": "1px",
-        "backgroundColor": "rgb(20, 86, 240)",
-        "color": "rgb(255, 255, 255)",
-        "textDecorationLine": "none"
-      },
-      "diff": {},
-      "changedProps": []
-    },
-    {
-      "label": "upload-button",
-      "sel": ".t-upload button, [class*=\"t-upload\"] button",
-      "focusedByTab": true,
-      "before": {
-        "tag": "button",
-        "cls": "t-button t-button--theme-default t-button--variant-outline",
-        "outlineStyle": "none",
-        "outlineWidth": "3px",
-        "outlineColor": "rgb(255, 255, 255)",
-        "boxShadow": "none",
-        "borderColor": "rgb(20, 86, 240)",
-        "borderWidth": "1px",
-        "backgroundColor": "rgb(20, 86, 240)",
-        "color": "rgb(255, 255, 255)",
-        "textDecorationLine": "none"
-      },
-      "after": {
-        "tag": "button",
-        "cls": "t-button t-button--theme-default t-button--variant-outline",
-        "outlineStyle": "none",
-        "outlineWidth": "3px",
         "outlineColor": "rgb(145, 145, 145)",
         "boxShadow": "none",
         "borderColor": "rgb(83, 116, 193)",
@@ -122,6 +89,39 @@
         "backgroundColor",
         "color"
       ]
+    },
+    {
+      "label": "upload-button",
+      "sel": ".t-upload button, [class*=\"t-upload\"] button",
+      "focusedByTab": true,
+      "before": {
+        "tag": "button",
+        "cls": "t-button t-button--theme-default t-button--variant-outline",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(255, 255, 255)",
+        "boxShadow": "none",
+        "borderColor": "rgb(20, 86, 240)",
+        "borderWidth": "1px",
+        "backgroundColor": "rgb(20, 86, 240)",
+        "color": "rgb(255, 255, 255)",
+        "textDecorationLine": "none"
+      },
+      "after": {
+        "tag": "button",
+        "cls": "t-button t-button--theme-default t-button--variant-outline",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(255, 255, 255)",
+        "boxShadow": "none",
+        "borderColor": "rgb(20, 86, 240)",
+        "borderWidth": "1px",
+        "backgroundColor": "rgb(20, 86, 240)",
+        "color": "rgb(255, 255, 255)",
+        "textDecorationLine": "none"
+      },
+      "diff": {},
+      "changedProps": []
     },
     {
       "label": "datepicker-input",

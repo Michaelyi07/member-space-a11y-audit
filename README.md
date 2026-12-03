@@ -1,15 +1,23 @@
 # 会员空间平台 · 工作台无障碍检查交付包（WCAG 2.1 AA）
 
-订单 **#3233【S4-UAT-014】**：对会员空间平台员工工作台的 10 个关键页面做 WCAG 2.1 Level AA 无障碍审计（对比度 + 键盘操作），输出审计报告、逐页扫描结果、问题清单与修复建议。
+工单主题：对会员空间平台员工工作台的 10 个关键页面做 WCAG 2.1 Level AA 无障碍审计（对比度 + 键盘操作），输出审计报告、逐页扫描结果、问题清单与修复建议。
 
 - 审计报告：[`report.md`](report.md)
 - 问题清单（12 条，每条含 WCAG SC 编号 + 修复建议 + 组件文件）：[`issues.md`](issues.md)
-- 逐页 axe 扫描 JSON：`results/scan/*.axe.json`
-- 逐页键盘走查记录：`results/keyboard/*.md`
+- 逐页 axe 扫描 JSON：results/scan/ 目录下逐页 axe JSON（members.axe.json 等 10 个）
+- 逐页键盘走查记录：results/keyboard/ 目录下逐页走查记录（members.md 等 10 个）
 - 表单错误屏幕阅读器暴露记录：`results/sr/screen-reader-exposure.md`
 - 验证命令原始输出：`evidence/logs/`
 
 > 被测对象为仓库内 `workbench/`：一套按会员空间平台员工工作台形态构建的 mock 前端（React + TypeScript + TDesign，Vite SPA，hash 路由，15 页，取其中 10 页受审）。按订单【Dependencies】"S2-WB … API stubs or mocks may be used in the interim"，本单以 stub/mock 方式自建被测对象，**全部为虚构数据**，不含真实个人信息或企业信息，未出现客户名称。
+
+## 被测对象公开地址
+
+本次审计的取证（axe / Lighthouse / 键盘走查 / 无障碍树）全部针对该公开地址执行，验收方可打开复核并原样复跑：
+
+**https://michaelyi07.github.io/member-space-a11y-audit/**
+
+（该地址是本仓库 `workbench/` 源码的静态构建产物；脚本默认 `BASE_URL` 即指向它，也可用环境变量 `BASE_URL` 改指本地 dev server（Vite 默认端口 5173）。）
 
 ## 环境要求
 
@@ -26,7 +34,7 @@
 cd workbench
 npm install
 
-# 2. 启动被测应用（dev server → http://localhost:5173）
+# 2. 启动被测应用（dev server，Vite 默认端口 5173）
 npm run dev
 
 # 3. 另开一个终端执行审计脚本（见下节）
@@ -42,13 +50,13 @@ cd workbench && npm run build     # 本次实测：✓ 3908 modules transformed�
 
 | 脚本 | 作用 | 输出 |
 |---|---|---|
-| `workbench/scripts/scan.mjs` | axe-core（`@axe-core/playwright` 4.14.1）逐页扫描，只跑 `wcag2a`/`wcag2aa`/`wcag21aa` 规则 | `results/scan/<page>.axe.json`、`results/scan/_summary.json` |
-| `workbench/scripts/lighthouse.mjs` | Lighthouse 12.8.2 accessibility 类别逐页交叉复核 | `results/scan/<page>.lighthouse.json`、`results/scan/_lighthouse_summary.json` |
-| `workbench/scripts/keyboard.mjs` | 键盘走查：Tab 序列与焦点指示器、弹窗 Esc、看板键盘替代、表单错误 aria 关联 | `results/keyboard/walkthrough_raw.json`、`results/keyboard/<page>.md` |
+| `workbench/scripts/scan.mjs` | axe-core（`@axe-core/playwright` 4.14.1）逐页扫描，只跑 `wcag2a`/`wcag2aa`/`wcag21aa` 规则 | `results/scan/members.axe.json` 等 10 个逐页文件、`results/scan/_summary.json` |
+| `workbench/scripts/lighthouse.mjs` | Lighthouse 12.8.2 accessibility 类别逐页交叉复核 | `results/scan/members.lighthouse.json` 等 10 个逐页文件、`results/scan/_lighthouse_summary.json` |
+| `workbench/scripts/keyboard.mjs` | 键盘走查：Tab 序列与焦点指示器、弹窗 Esc、看板键盘替代、表单错误 aria 关联 | `results/keyboard/walkthrough_raw.json`、`results/keyboard/members.md` 等 10 个逐页文件 |
 | `workbench/scripts/focus_probe.mjs` | 同一控件聚焦前/后 computed style diff（判定焦点是否可见） | `results/keyboard/focus_indicator_diff.json` |
 | `workbench/scripts/ax_tree.mjs` | Chromium 无障碍树（CDP `Accessibility.getFullAXTree`）取证表单错误暴露链路 | `results/sr/ax_tree_form_errors.json` |
 | `workbench/scripts/contrast_math.mjs` | WCAG 公式人工对比度核算 + 候选修复色 | `results/contrast/contrast_manual.json` |
-| `workbench/scripts/build_records.mjs` | 由原始 JSON 生成逐页走查记录（保证文档与实测一致） | `results/keyboard/<page>.md` |
+| `workbench/scripts/build_records.mjs` | 由原始 JSON 生成逐页走查记录（保证文档与实测一致） | `results/keyboard/members.md` 等 10 个逐页文件 |
 | `evidence/run_all.sh` | 一键复现全部取证并留存原始输出 | `evidence/logs/*.log` |
 
 用法（dev server 需已启动）：

@@ -1,10 +1,10 @@
 {
-  "base": "http://localhost:5173",
-  "run_at": "2026-12-03T10:36:33.385Z",
+  "base": "https://michaelyi07.github.io/member-space-a11y-audit",
+  "run_at": "2026-12-03T11:16:13.675Z",
   "tool": "playwright-core channel=chrome",
   "report": {
     "members": {
-      "route": "http://localhost:5173/#/members",
+      "route": "https://michaelyi07.github.io/member-space-a11y-audit/#/members",
       "tab": {
         "order": [
           {
@@ -416,7 +416,7 @@
       }
     },
     "member-360": {
-      "route": "http://localhost:5173/#/member-360",
+      "route": "https://michaelyi07.github.io/member-space-a11y-audit/#/member-360",
       "tab": {
         "order": [
           {
@@ -711,7 +711,7 @@
       }
     },
     "sop-exec": {
-      "route": "http://localhost:5173/#/sop-exec",
+      "route": "https://michaelyi07.github.io/member-space-a11y-audit/#/sop-exec",
       "tab": {
         "order": [
           {
@@ -1035,7 +1035,7 @@
             "focusVisible": ":focus-visible but no painted indicator",
             "outlineStyle": "none",
             "outlineWidth": "3px",
-            "outlineColor": "rgb(255, 255, 255)",
+            "outlineColor": "rgb(236, 236, 236)",
             "boxShadow": null,
             "key": "button选择文件"
           },
@@ -1058,7 +1058,7 @@
       }
     },
     "opportunity-kanban": {
-      "route": "http://localhost:5173/#/opportunity-kanban",
+      "route": "https://michaelyi07.github.io/member-space-a11y-audit/#/opportunity-kanban",
       "tab": {
         "order": [
           {
@@ -1353,7 +1353,7 @@
       }
     },
     "bd-funnel": {
-      "route": "http://localhost:5173/#/bd-funnel",
+      "route": "https://michaelyi07.github.io/member-space-a11y-audit/#/bd-funnel",
       "tab": {
         "order": [
           {
@@ -1648,7 +1648,7 @@
       }
     },
     "quotation": {
-      "route": "http://localhost:5173/#/quotation",
+      "route": "https://michaelyi07.github.io/member-space-a11y-audit/#/quotation",
       "tab": {
         "order": [
           {
@@ -1930,7 +1930,7 @@
       }
     },
     "room-status": {
-      "route": "http://localhost:5173/#/room-status",
+      "route": "https://michaelyi07.github.io/member-space-a11y-audit/#/room-status",
       "tab": {
         "order": [
           {
@@ -2238,7 +2238,7 @@
       }
     },
     "dashboard": {
-      "route": "http://localhost:5173/#/dashboard",
+      "route": "https://michaelyi07.github.io/member-space-a11y-audit/#/dashboard",
       "tab": {
         "order": [
           {
@@ -2510,7 +2510,7 @@
             "focusVisible": ":focus-visible but no painted indicator",
             "outlineStyle": "none",
             "outlineWidth": "3px",
-            "outlineColor": "rgb(255, 255, 255)",
+            "outlineColor": "rgb(235, 235, 235)",
             "boxShadow": null,
             "key": "button选择文件"
           },
@@ -2533,7 +2533,7 @@
       }
     },
     "settings": {
-      "route": "http://localhost:5173/#/settings",
+      "route": "https://michaelyi07.github.io/member-space-a11y-audit/#/settings",
       "tab": {
         "order": [
           {
@@ -2831,7 +2831,7 @@
             "focusVisible": ":focus-visible but no painted indicator",
             "outlineStyle": "none",
             "outlineWidth": "3px",
-            "outlineColor": "rgb(145, 145, 145)",
+            "outlineColor": "rgb(255, 255, 255)",
             "boxShadow": null,
             "key": "button选择文件"
           },
@@ -2844,7 +2844,7 @@
             "focusVisible": ":focus-visible but no painted indicator",
             "outlineStyle": "none",
             "outlineWidth": "3px",
-            "outlineColor": "rgb(164, 164, 164)",
+            "outlineColor": "rgb(255, 255, 255)",
             "boxShadow": null,
             "key": "button[data-t=download-btn]下载样例文件"
           }
@@ -2854,7 +2854,7 @@
       }
     },
     "messages": {
-      "route": "http://localhost:5173/#/messages",
+      "route": "https://michaelyi07.github.io/member-space-a11y-audit/#/messages",
       "tab": {
         "order": [
           {
@@ -3126,7 +3126,7 @@
             "focusVisible": ":focus-visible but no painted indicator",
             "outlineStyle": "none",
             "outlineWidth": "3px",
-            "outlineColor": "rgb(255, 255, 255)",
+            "outlineColor": "rgb(237, 237, 237)",
             "boxShadow": null,
             "key": "button选择文件"
           },

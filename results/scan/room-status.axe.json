@@ -1,7 +1,7 @@
 {
   "page": "room-status",
-  "url": "http://localhost:5173/#/room-status",
-  "scanned_at": "2026-12-03T10:32:38.375Z",
+  "url": "https://michaelyi07.github.io/member-space-a11y-audit/#/room-status",
+  "scanned_at": "2026-12-03T11:11:08.444Z",
   "tool": {
     "name": "@axe-core/playwright",
     "engine": {
@@ -30,8 +30,8 @@
       "orientationAngle": 0,
       "orientationType": "landscape-primary"
     },
-    "timestamp": "2026-12-03T10:32:37.645Z",
-    "url": "http://localhost:5173/#/room-status",
+    "timestamp": "2026-12-03T11:11:07.591Z",
+    "url": "https://michaelyi07.github.io/member-space-a11y-audit/#/room-status",
     "toolOptions": {
       "runOnly": {
         "type": "tag",

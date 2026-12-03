@@ -6,6 +6,11 @@ cd "$(dirname "$0")/.."
 LOG=evidence/logs
 mkdir -p "$LOG"
 
+# 审计目标地址：默认对公开 Pages 地址取证（验收方可原样复跑）；
+# 也可设置 BASE_URL 指向本地 dev server 复跑。
+export BASE_URL="${BASE_URL:-https://michaelyi07.github.io/member-space-a11y-audit}"
+echo "audit target: $BASE_URL"
+
 run() {
   local name="$1"; shift
   {
@@ -24,6 +29,7 @@ run() {
   echo "playwright: $(node -e "const fs=require('fs');console.log(JSON.parse(fs.readFileSync('workbench/node_modules/playwright-core/package.json')).version)")"
   echo "axe-core: $(node -e "const fs=require('fs');console.log(JSON.parse(fs.readFileSync('workbench/node_modules/axe-core/package.json')).version)")"
   echo "@axe-core/playwright: $(node -e "const fs=require('fs');console.log(JSON.parse(fs.readFileSync('workbench/node_modules/@axe-core/playwright/package.json')).version)")"
+  echo "lighthouse: $(node -e "const fs=require('fs');console.log(JSON.parse(fs.readFileSync('workbench/node_modules/lighthouse/package.json')).version)")"
   echo "collected_at: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 } | tee "$LOG/00-environment.txt"
 

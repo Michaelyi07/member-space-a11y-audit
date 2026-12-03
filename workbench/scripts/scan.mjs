@@ -10,7 +10,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const OUT = path.join(ROOT, 'results', 'scan');
 mkdirSync(OUT, { recursive: true });
 
-const BASE = process.env.BASE_URL || 'http://localhost:5173';
+const BASE = process.env.BASE_URL || 'https://michaelyi07.github.io/member-space-a11y-audit';
 const PAGES = [
   ['members', '/#/members'],
   ['member-360', '/#/member-360'],

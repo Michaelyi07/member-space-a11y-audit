@@ -1,6 +1,6 @@
 {
   "method": "WCAG 2.x relative luminance, (L1+0.05)/(L2+0.05), no rounding",
-  "computed_at": "2026-12-03T10:36:58.288Z",
+  "computed_at": "2026-12-03T11:16:56.911Z",
   "cases": [
     {
       "id": "topbar-hint",

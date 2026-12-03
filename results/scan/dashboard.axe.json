@@ -1,7 +1,7 @@
 {
   "page": "dashboard",
-  "url": "http://localhost:5173/#/dashboard",
-  "scanned_at": "2026-12-03T10:32:40.518Z",
+  "url": "https://michaelyi07.github.io/member-space-a11y-audit/#/dashboard",
+  "scanned_at": "2026-12-03T11:11:10.076Z",
   "tool": {
     "name": "@axe-core/playwright",
     "engine": {
@@ -30,8 +30,8 @@
       "orientationAngle": 0,
       "orientationType": "landscape-primary"
     },
-    "timestamp": "2026-12-03T10:32:39.358Z",
-    "url": "http://localhost:5173/#/dashboard",
+    "timestamp": "2026-12-03T11:11:09.229Z",
+    "url": "https://michaelyi07.github.io/member-space-a11y-audit/#/dashboard",
     "toolOptions": {
       "runOnly": {
         "type": "tag",

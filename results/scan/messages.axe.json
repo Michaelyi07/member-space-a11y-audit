@@ -1,7 +1,7 @@
 {
   "page": "messages",
-  "url": "http://localhost:5173/#/messages",
-  "scanned_at": "2026-12-03T10:32:46.772Z",
+  "url": "https://michaelyi07.github.io/member-space-a11y-audit/#/messages",
+  "scanned_at": "2026-12-03T11:11:13.346Z",
   "tool": {
     "name": "@axe-core/playwright",
     "engine": {
@@ -30,8 +30,8 @@
       "orientationAngle": 0,
       "orientationType": "landscape-primary"
     },
-    "timestamp": "2026-12-03T10:32:45.032Z",
-    "url": "http://localhost:5173/#/messages",
+    "timestamp": "2026-12-03T11:11:12.484Z",
+    "url": "https://michaelyi07.github.io/member-space-a11y-audit/#/messages",
     "toolOptions": {
       "runOnly": {
         "type": "tag",

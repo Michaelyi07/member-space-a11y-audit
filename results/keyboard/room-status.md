@@ -1,7 +1,7 @@
 # 键盘走查记录 · 房态（room-status）
 
-- 页面路由：`http://localhost:5173/#/room-status`
-- 走查时间：2026-12-03T10:36:33.385Z
+- 页面路由：`https://michaelyi07.github.io/member-space-a11y-audit/#/room-status`
+- 走查时间：2026-12-03T11:16:13.675Z
 - 走查工具：playwright-core channel=chrome（脚本 `workbench/scripts/keyboard.mjs`，全程仅键盘事件，鼠标不参与）
 - 自动化扫描结果（同页 axe JSON）：2 条 violation（color-contrast（serious，wcag2aa/wcag143）；select-name（critical，wcag2a/wcag412）），0 条 incomplete
 
@@ -40,8 +40,8 @@
 | 控件 | 键盘聚焦后是否发生样式变化 |
 |---|---|
 | plain-button-tdesign（`[data-t="modal-open"]`） | **无任何变化（outline / box-shadow / border-color / background-color 均未变）** |
-| download-outline-button（`[data-t="download-btn"]`） | **无任何变化（outline / box-shadow / border-color / background-color 均未变）** |
-| upload-button（`.t-upload button, [class*="t-upload"] button`） | 变化：outlineColor, borderColor, backgroundColor, color |
+| download-outline-button（`[data-t="download-btn"]`） | 变化：outlineColor, borderColor, backgroundColor, color |
+| upload-button（`.t-upload button, [class*="t-upload"] button`） | **无任何变化（outline / box-shadow / border-color / background-color 均未变）** |
 | datepicker-input（`[class*="t-date-picker"] input, .t-input__inner`） | **无任何变化（outline / box-shadow / border-color / background-color 均未变）** |
 | native-button（`[data-t="form-submit"]`） | 变化：outlineStyle, outlineWidth, outlineColor |
 | nav-link（`[data-t="nav-item"]`） | 变化：outlineStyle, outlineWidth, outlineColor |

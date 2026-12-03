@@ -1,7 +1,7 @@
 {
   "page": "bd-funnel",
-  "url": "http://localhost:5173/#/bd-funnel",
-  "scanned_at": "2026-12-03T10:32:35.291Z",
+  "url": "https://michaelyi07.github.io/member-space-a11y-audit/#/bd-funnel",
+  "scanned_at": "2026-12-03T11:11:05.093Z",
   "tool": {
     "name": "@axe-core/playwright",
     "engine": {
@@ -30,8 +30,8 @@
       "orientationAngle": 0,
       "orientationType": "landscape-primary"
     },
-    "timestamp": "2026-12-03T10:32:34.476Z",
-    "url": "http://localhost:5173/#/bd-funnel",
+    "timestamp": "2026-12-03T11:11:04.275Z",
+    "url": "https://michaelyi07.github.io/member-space-a11y-audit/#/bd-funnel",
     "toolOptions": {
       "runOnly": {
         "type": "tag",

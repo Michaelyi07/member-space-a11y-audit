@@ -1,6 +1,6 @@
 # 会员空间平台 · 工作台无障碍检查报告（对比度与键盘操作）
 
-> 订单：#3233【S4-UAT-014】会员空间平台 · 工作台无障碍检查：对比度与键盘操作
+> 工单主题：会员空间平台 · 工作台无障碍检查：对比度与键盘操作
 > 审计标准：WCAG 2.1 Level AA
 > 审计日期：2026-12-03
 > 交付物：本报告 + 逐页扫描 JSON + 逐页键盘走查记录 + 问题清单（`issues.md`）
@@ -23,6 +23,8 @@
 
 按订单【Dependencies】"S2-WB (Workbench Frontend Framework)（API stubs or mocks may be used in the interim）"，本次审计对象为仓库内 `workbench/`——一套按会员空间平台员工工作台形态构建的 **mock 前端（React + TypeScript + TDesign，Vite SPA，hash 路由）**，共 15 个页面，选取其中 10 个关键页受审。所有数据为虚构数据，不含任何真实个人信息或企业信息，未出现客户名称。
 
+该 mock 前端已构建为静态产物并发布到公开地址 **https://michaelyi07.github.io/member-space-a11y-audit/**，**本次全部取证（axe / Lighthouse / 键盘走查 / 无障碍树）均针对该公开地址执行**，验收方可打开该地址、按 `evidence/run_all.sh` 的同一流程原样复跑（脚本默认 `BASE_URL` 即指向此地址）。仓库内 `workbench/src` 与该构建产物同源。
+
 ### 2.2 工具与环境
 
 | 项 | 值 |
@@ -31,11 +33,12 @@
 | 自动化扫描引擎 | axe-core **4.14.1**（经 `@axe-core/playwright` 4.14.1 驱动） |
 | 交叉复核工具 | Lighthouse **12.8.2** accessibility 类别（内含 axe 规则子集），逐页独立跑一遍 |
 | 规则集 | `wcag2a`, `wcag2aa`, `wcag21aa`（仅 WCAG A/AA 级别规则） |
-| 浏览器 | Google Chrome（Playwright `channel=chrome`），视口 1280×900 |
+| 浏览器 | Google Chrome **158.0.0.0**（Playwright 1.63.0，`channel=chrome`），视口 1280×900 |
 | 无障碍树取证 | Chromium CDP `Accessibility.getFullAXTree` |
 | 对比度核算 | WCAG 2.x 相对亮度公式 `(L1+0.05)/(L2+0.05)`，不四舍五入（脚本 `workbench/scripts/contrast_math.mjs`） |
 | Node.js / npm | 见 `evidence/logs/00-environment.txt` |
-| dev server | `http://localhost:5173`（`npm run dev`），hash 路由 |
+| 被测地址（审计执行对象） | **https://michaelyi07.github.io/member-space-a11y-audit/**（本仓库 `workbench/` 的静态构建产物，公开可访问，验收方可原样复跑） |
+| 本地复现方式 | `cd workbench && npm install && npm run dev`（Vite dev server，默认端口 5173），脚本默认指向本机 dev server，可用环境变量 `BASE_URL` 指向任意部署地址 |
 
 ### 2.3 方法流程
 
@@ -150,7 +153,7 @@ Lighthouse 12.8.2 逐页独立跑 accessibility 类别（原始 JSON：`results/
 以下为本次审计实际执行的命令，原始输出见 `evidence/logs/`，结果数据见 `results/`。
 
 ```
-$ cd workbench && npm run dev            # Vite dev server → http://localhost:5173
+$ cd workbench && npm run dev            # Vite dev server（默认端口 5173）；审计也可直接对公开 Pages 地址跑（BASE_URL 覆盖）
 $ node scripts/scan.mjs                  # axe 扫描 10 页 → results/scan/*.axe.json
 members: violations=2 incomplete=0 rules=[color-contrast,select-name]
 member-360: violations=2 incomplete=0 rules=[color-contrast,select-name]

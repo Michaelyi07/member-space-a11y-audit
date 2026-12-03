@@ -1,7 +1,7 @@
 {
   "page": "opportunity-kanban",
-  "url": "http://localhost:5173/#/opportunity-kanban",
-  "scanned_at": "2026-12-03T10:32:33.687Z",
+  "url": "https://michaelyi07.github.io/member-space-a11y-audit/#/opportunity-kanban",
+  "scanned_at": "2026-12-03T11:11:03.494Z",
   "tool": {
     "name": "@axe-core/playwright",
     "engine": {
@@ -30,8 +30,8 @@
       "orientationAngle": 0,
       "orientationType": "landscape-primary"
     },
-    "timestamp": "2026-12-03T10:32:32.892Z",
-    "url": "http://localhost:5173/#/opportunity-kanban",
+    "timestamp": "2026-12-03T11:11:02.720Z",
+    "url": "https://michaelyi07.github.io/member-space-a11y-audit/#/opportunity-kanban",
     "toolOptions": {
       "runOnly": {
         "type": "tag",

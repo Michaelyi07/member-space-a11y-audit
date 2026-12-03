@@ -1,11 +1,11 @@
 {
-  "run_at": "2026-12-03T10:36:56.047Z",
+  "run_at": "2026-12-03T11:16:53.911Z",
   "method": "CDP Accessibility.getFullAXTree (Chromium AX engine)",
   "caveat": "Static AX-tree analysis, not a human screen-reader session",
   "cases": [
     {
       "page": "quotation",
-      "route": "http://localhost:5173/#/quotation",
+      "route": "https://michaelyi07.github.io/member-space-a11y-audit/#/quotation",
       "errorText": "校验失败：名称与类型必填",
       "axTreeExcerpt": [
         {
@@ -39,7 +39,7 @@
           ]
         },
         {
-          "nodeId": "8",
+          "nodeId": "9",
           "role": "button",
           "name": "提交表单",
           "ignored": false,
@@ -108,7 +108,7 @@
     },
     {
       "page": "settings",
-      "route": "http://localhost:5173/#/settings",
+      "route": "https://michaelyi07.github.io/member-space-a11y-audit/#/settings",
       "errorText": "校验失败：名称与类型必填",
       "axTreeExcerpt": [
         {
@@ -142,7 +142,7 @@
           ]
         },
         {
-          "nodeId": "210",
+          "nodeId": "211",
           "role": "button",
           "name": "提交表单",
           "ignored": false,
@@ -153,14 +153,14 @@
           ]
         },
         {
-          "nodeId": "262",
+          "nodeId": "263",
           "role": "StaticText",
           "name": "校验失败：名称与类型必填",
           "ignored": false,
           "properties": []
         },
         {
-          "nodeId": "260",
+          "nodeId": "261",
           "role": "StaticText",
           "name": "提交表单",
           "ignored": false,
@@ -174,7 +174,7 @@
           "properties": []
         },
         {
-          "nodeId": "255",
+          "nodeId": "256",
           "role": "option",
           "name": "类型（必填）",
           "ignored": false,
