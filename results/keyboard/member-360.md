@@ -1,0 +1,74 @@
+# 键盘走查记录 · 会员 360（member-360）
+
+- 页面路由：`http://localhost:5173/#/member-360`
+- 走查时间：2026-12-03T10:36:33.385Z
+- 走查工具：playwright-core channel=chrome（脚本 `workbench/scripts/keyboard.mjs`，全程仅键盘事件，鼠标不参与）
+- 自动化扫描结果（同页 axe JSON）：2 条 violation（color-contrast（serious，wcag2aa/wcag143）；select-name（critical，wcag2a/wcag412）），0 条 incomplete
+
+## 1. Tab 顺序（SC 2.4.3 Focus Order）
+
+| # | 元素 | 可访问文本 | 焦点指示器 |
+|---|---|---|---|
+| 1 | `a[data-t=nav-item]` | 会员列表 | outline 1px rgb(16, 16, 16) |
+| 2 | `a[data-t=nav-item]` | 会员 360 | outline 1px rgb(16, 16, 16) |
+| 3 | `a[data-t=nav-item]` | SOP 执行页 | outline 1px rgb(16, 16, 16) |
+| 4 | `a[data-t=nav-item]` | 商机看板 | outline 1px rgb(16, 16, 16) |
+| 5 | `a[data-t=nav-item]` | 招商漏斗 | outline 1px rgb(16, 16, 16) |
+| 6 | `a[data-t=nav-item]` | 报价单 | outline 1px rgb(16, 16, 16) |
+| 7 | `a[data-t=nav-item]` | 房态 | outline 1px rgb(16, 16, 16) |
+| 8 | `a[data-t=nav-item]` | 驾驶舱 | outline 1px rgb(16, 16, 16) |
+| 9 | `a[data-t=nav-item]` | 知识问答 | outline 1px rgb(16, 16, 16) |
+| 10 | `a[data-t=nav-item]` | 复核队列 | outline 1px rgb(16, 16, 16) |
+| 11 | `a[data-t=nav-item]` | 设置 | outline 1px rgb(16, 16, 16) |
+| 12 | `a[data-t=nav-item]` | 消息中心 | outline 1px rgb(16, 16, 16) |
+| 13 | `a[data-t=nav-item]` | 任务中心 | outline 1px rgb(16, 16, 16) |
+| 14 | `a[data-t=nav-item]` | 资源库 | outline 1px rgb(16, 16, 16) |
+| 15 | `input[data-t=form-name]` | （无文本） | outline 1px rgb(16, 16, 16) |
+| 16 | `select[data-t=form-select]` | 类型（必填）场地会籍活动 | outline 1px rgb(16, 16, 16) |
+| 17 | `textarea[data-t=form-note]` | （无文本） | outline 1px rgb(16, 16, 16) |
+| 18 | `button[data-t=form-submit]` | 提交表单 | outline 1px rgb(16, 16, 16) |
+| 19 | `input` | （无文本） | :focus-visible but no painted indicator |
+| 20 | `button[data-t=modal-open]` | 打开弹窗 | :focus-visible but no painted indicator |
+| 21 | `button` | 选择文件 | :focus-visible but no painted indicator |
+| 22 | `button[data-t=download-btn]` | 下载样例文件 | :focus-visible but no painted indicator |
+
+- Tab 停靠点总数：22；120 次 Tab 内未回环
+
+## 2. 焦点可见性（SC 2.4.7 Focus Visible / 1.4.11 Non-text Contrast）
+
+| 控件 | 键盘聚焦后是否发生样式变化 |
+|---|---|
+| plain-button-tdesign（`[data-t="modal-open"]`） | **无任何变化（outline / box-shadow / border-color / background-color 均未变）** |
+| download-outline-button（`[data-t="download-btn"]`） | **无任何变化（outline / box-shadow / border-color / background-color 均未变）** |
+| upload-button（`.t-upload button, [class*="t-upload"] button`） | 变化：outlineColor, borderColor, backgroundColor, color |
+| datepicker-input（`[class*="t-date-picker"] input, .t-input__inner`） | **无任何变化（outline / box-shadow / border-color / background-color 均未变）** |
+| native-button（`[data-t="form-submit"]`） | 变化：outlineStyle, outlineWidth, outlineColor |
+| nav-link（`[data-t="nav-item"]`） | 变化：outlineStyle, outlineWidth, outlineColor |
+
+- 本页 Tab 序列中未绘制焦点指示器的控件：4 个（input、button[data-t=modal-open]、button、button[data-t=download-btn]）
+
+## 3. Esc 关闭弹窗（订单点名检查项 / SC 2.1.2 No Keyboard Trap）
+
+- 打开弹窗后：`role="dialog"`=**缺失**、`aria-modal`=**缺失**、`aria-labelledby`=**缺失**
+- 焦点是否移入弹窗：**否**（打开后焦点仍在页面 body）
+- 弹窗内连续按 3 次 Tab 后焦点是否仍在弹窗内：否（焦点跑到 BODY，弹窗外的页面元素仍可被 Tab 到）
+- 按 Esc 后弹窗是否关闭：**否**（.t-dialog 仍在 DOM 中）；关闭前焦点位置：BODY
+
+## 4. 拖拽 / 看板的键盘替代（SC 2.1.1 Keyboard）
+
+- 本页「拖拽（拖动调整顺序）」列表项为 `<li draggable>`，未设 `tabindex`，不在 Tab 序列中，键盘无法调整顺序
+
+## 5. 表单错误信息的暴露（SC 3.3.1 / 4.1.3）
+
+- 空表单提交后错误文本：`校验失败：名称与类型必填`
+- 该错误文本在 Chromium 无障碍树中的角色：`StaticText`（普通静态文本），**页面内无任何 live region**
+- 输入框 `aria-invalid`=null、`aria-describedby`=null，错误文本与输入框之间无程序化关联
+- 原始证据：`results/sr/ax_tree_form_errors.json`、`results/keyboard/walkthrough_raw.json`
+
+## 6. 本页结论
+
+- Tab 顺序：主内容与导航均可 Tab 到达，顺序与视觉顺序一致（导航区 → 主内容 → 自检区）
+- 焦点可见性：**不通过**（4 个控件键盘聚焦时无可见指示）
+- Esc 关闭弹窗：**不通过**（Esc 不关闭，弹窗无 dialog 语义，焦点不进入弹窗）
+- 键盘替代：**不通过**（拖拽列表与看板卡片无键盘路径）
+- 表单错误可被辅助技术获取：**不通过**（错误为普通静态文本，无 live region，无字段关联）

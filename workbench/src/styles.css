@@ -1,0 +1,85 @@
+* { box-sizing: border-box; margin: 0; }
+body { font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif; color: #242424; background: #f3f5f8; }
+#root { min-height: 100vh; }
+
+/* Shell */
+.shell { display: flex; min-height: 100vh; }
+.sidebar { width: 220px; background: #ffffff; border-right: 1px solid #e2e6ec; padding: 16px 12px; flex-shrink: 0; }
+.brand { font-weight: 700; padding: 8px 8px 16px; font-size: 15px; }
+.nav-item { display: block; padding: 8px 12px; border-radius: 6px; color: #3d4757; text-decoration: none; font-size: 14px; }
+.nav-item:hover { background: #f0f4fa; }
+.nav-item.active { background: #e3edff; color: #1456f0; font-weight: 600; }
+.main-col { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.topbar { height: 52px; background: #ffffff; border-bottom: 1px solid #e2e6ec; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; }
+.topbar-hint { color: #8a94a6; font-size: 13px; }
+.topbar-user { font-size: 14px; }
+.content { padding: 20px 24px; flex: 1; }
+
+/* Page & cards */
+.page-title { font-size: 20px; margin-bottom: 14px; }
+.content-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; margin-bottom: 16px; }
+.card { background: #ffffff; border: 1px solid #e2e6ec; border-radius: 8px; padding: 16px; }
+.card-title { font-size: 15px; margin-bottom: 10px; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+.tbl th, .tbl td { border-bottom: 1px solid #eceff3; padding: 7px 8px; text-align: left; }
+.tbl a { color: #1456f0; }
+
+/* Login */
+.login-wrap { max-width: 520px; margin: 0 auto; padding: 48px 16px; }
+.login-card { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.login-card input { padding: 8px 10px; border: 1px solid #ccd3de; border-radius: 6px; }
+.login-card button { padding: 9px 0; background: #1456f0; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+.login-card a { color: #1456f0; font-size: 13px; }
+
+/* Check zone */
+.check-zone .check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.check-block h4 { font-size: 13px; margin-bottom: 8px; color: #1456f0; }
+.check-block input, .check-block select, .check-block textarea { width: 100%; padding: 6px 8px; border: 1px solid #ccd3de; border-radius: 6px; font-size: 13px; margin-bottom: 6px; }
+.check-block form { display: flex; flex-direction: column; }
+.check-block button { padding: 6px 12px; border: 1px solid #1456f0; background: #1456f0; color: #fff; border-radius: 6px; cursor: pointer; margin-top: 4px; max-width: 160px; }
+.check-result { font-size: 12px; color: #5b6675; margin-top: 6px; word-break: break-all; }
+.drag-list { list-style: none; padding: 0; }
+.drag-list li { padding: 7px 10px; background: #f0f4fa; border: 1px solid #dde4ee; border-radius: 6px; margin-bottom: 6px; cursor: grab; font-size: 13px; }
+
+/* Kanban & funnel */
+.kanban { display: flex; gap: 12px; grid-column: 1 / -1; }
+.kanban-col { flex: 1; background: #f7f9fc; border: 1px solid #e2e6ec; border-radius: 8px; padding: 10px; min-height: 160px; }
+.kanban-col h4 { font-size: 14px; margin-bottom: 8px; }
+.kanban-card { background: #ffffff; border: 1px solid #dde4ee; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; cursor: grab; display: flex; flex-direction: column; font-size: 13px; }
+.funnel { list-style: none; padding: 0; }
+.funnel li { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.funnel-stage { width: 72px; font-size: 13px; }
+.funnel-bar { background: linear-gradient(90deg, #3a7bfa, #6aa5ff); color: #fff; border-radius: 4px; padding: 4px 8px; font-size: 12px; min-width: 40px; text-align: center; }
+
+/* Rooms / dashboard / misc */
+.room-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; margin-top: 10px; }
+.room { border: 1px solid #dde4ee; border-radius: 6px; padding: 8px; font-size: 12px; display: flex; flex-direction: column; gap: 3px; }
+.room-在租 { border-left: 4px solid #2e8f5b; }
+.room-空闲 { border-left: 4px solid #9aa7b8; }
+.room-预留 { border-left: 4px solid #d9a13a; }
+.room-维修 { border-left: 4px solid #cf4b4b; }
+.kpis { display: flex; gap: 12px; flex-wrap: wrap; }
+.kpi { flex: 1; min-width: 140px; background: #f7f9fc; border: 1px solid #e2e6ec; border-radius: 8px; padding: 12px; }
+.kpi span { color: #5b6675; font-size: 12px; display: block; }
+.kpi strong { font-size: 18px; }
+.chart { display: flex; align-items: flex-end; gap: 18px; height: 150px; padding-top: 8px; }
+.chart-col { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; }
+.chart-bar { width: 36px; background: #3a7bfa; border-radius: 4px 4px 0 0; }
+.review-list li { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #eceff3; font-size: 13px; flex-wrap: wrap; }
+.review-list button { margin: 0 0 0 auto; padding: 4px 10px; border: 1px solid #1456f0; background: #fff; color: #1456f0; border-radius: 6px; cursor: pointer; font-size: 12px; }
+.res-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+.res-card { border: 1px solid #dde4ee; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+ul.plain { list-style: none; padding: 0; font-size: 13px; }
+
+/* Command palette */
+.cmdk-overlay { position: fixed; inset: 0; background: rgba(20, 26, 38, 0.45); display: flex; align-items: flex-start; justify-content: center; padding-top: 12vh; z-index: 3000; }
+.cmdk-panel { width: min(560px, 92vw); background: #ffffff; border-radius: 10px; box-shadow: 0 18px 50px rgba(0,0,0,0.25); overflow: hidden; }
+.cmdk-input { width: 100%; padding: 13px 16px; border: 0; border-bottom: 1px solid #eceff3; font-size: 14px; outline: none; }
+.cmdk-list { list-style: none; margin: 0; padding: 6px; max-height: 320px; overflow: auto; }
+.cmdk-item { display: flex; justify-content: space-between; padding: 9px 12px; border-radius: 6px; cursor: pointer; font-size: 14px; }
+.cmdk-item:hover { background: #f0f4fa; }
+.cmdk-item code { color: #8a94a6; font-size: 12px; }
+.cmdk-empty { padding: 14px; color: #8a94a6; font-size: 13px; }
+
+/* TDesign popup layering sanity */
+.t-popup { z-index: 4000; }

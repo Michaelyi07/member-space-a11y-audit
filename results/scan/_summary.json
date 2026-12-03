@@ -1,0 +1,156 @@
+{
+  "base": "http://localhost:5173",
+  "scanned_at": "2026-12-03T10:32:46.776Z",
+  "pages": [
+    {
+      "page": "members",
+      "violations": 2,
+      "violation_nodes": 2,
+      "incomplete": 0,
+      "passes": 21,
+      "byImpact": {
+        "serious": 1,
+        "critical": 1
+      },
+      "rule_ids": [
+        "color-contrast",
+        "select-name"
+      ]
+    },
+    {
+      "page": "member-360",
+      "violations": 2,
+      "violation_nodes": 2,
+      "incomplete": 0,
+      "passes": 19,
+      "byImpact": {
+        "serious": 1,
+        "critical": 1
+      },
+      "rule_ids": [
+        "color-contrast",
+        "select-name"
+      ]
+    },
+    {
+      "page": "sop-exec",
+      "violations": 2,
+      "violation_nodes": 2,
+      "incomplete": 0,
+      "passes": 19,
+      "byImpact": {
+        "serious": 1,
+        "critical": 1
+      },
+      "rule_ids": [
+        "color-contrast",
+        "select-name"
+      ]
+    },
+    {
+      "page": "opportunity-kanban",
+      "violations": 2,
+      "violation_nodes": 2,
+      "incomplete": 0,
+      "passes": 19,
+      "byImpact": {
+        "serious": 1,
+        "critical": 1
+      },
+      "rule_ids": [
+        "color-contrast",
+        "select-name"
+      ]
+    },
+    {
+      "page": "bd-funnel",
+      "violations": 2,
+      "violation_nodes": 2,
+      "incomplete": 1,
+      "passes": 20,
+      "byImpact": {
+        "serious": 1,
+        "critical": 1
+      },
+      "rule_ids": [
+        "color-contrast",
+        "select-name"
+      ]
+    },
+    {
+      "page": "quotation",
+      "violations": 2,
+      "violation_nodes": 2,
+      "incomplete": 0,
+      "passes": 21,
+      "byImpact": {
+        "serious": 1,
+        "critical": 1
+      },
+      "rule_ids": [
+        "color-contrast",
+        "select-name"
+      ]
+    },
+    {
+      "page": "room-status",
+      "violations": 2,
+      "violation_nodes": 3,
+      "incomplete": 0,
+      "passes": 19,
+      "byImpact": {
+        "serious": 1,
+        "critical": 2
+      },
+      "rule_ids": [
+        "color-contrast",
+        "select-name"
+      ]
+    },
+    {
+      "page": "dashboard",
+      "violations": 2,
+      "violation_nodes": 2,
+      "incomplete": 0,
+      "passes": 19,
+      "byImpact": {
+        "serious": 1,
+        "critical": 1
+      },
+      "rule_ids": [
+        "color-contrast",
+        "select-name"
+      ]
+    },
+    {
+      "page": "settings",
+      "violations": 2,
+      "violation_nodes": 2,
+      "incomplete": 0,
+      "passes": 20,
+      "byImpact": {
+        "serious": 1,
+        "critical": 1
+      },
+      "rule_ids": [
+        "color-contrast",
+        "select-name"
+      ]
+    },
+    {
+      "page": "messages",
+      "violations": 2,
+      "violation_nodes": 2,
+      "incomplete": 0,
+      "passes": 19,
+      "byImpact": {
+        "serious": 1,
+        "critical": 1
+      },
+      "rule_ids": [
+        "color-contrast",
+        "select-name"
+      ]
+    }
+  ]
+}

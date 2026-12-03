@@ -1,0 +1,260 @@
+{
+  "run_at": "2026-12-03T10:36:42.955Z",
+  "note": "keyboard Tab focus before/after computed-style diff",
+  "results": [
+    {
+      "label": "plain-button-tdesign",
+      "sel": "[data-t=\"modal-open\"]",
+      "focusedByTab": true,
+      "before": {
+        "tag": "button",
+        "cls": "t-button t-button--theme-primary t-button--variant-base",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(36, 36, 36)",
+        "boxShadow": "none",
+        "borderColor": "rgb(36, 36, 36)",
+        "borderWidth": "1px",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(36, 36, 36)",
+        "textDecorationLine": "none"
+      },
+      "after": {
+        "tag": "button",
+        "cls": "t-button t-button--theme-primary t-button--variant-base",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(36, 36, 36)",
+        "boxShadow": "none",
+        "borderColor": "rgb(36, 36, 36)",
+        "borderWidth": "1px",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(36, 36, 36)",
+        "textDecorationLine": "none"
+      },
+      "diff": {},
+      "changedProps": []
+    },
+    {
+      "label": "download-outline-button",
+      "sel": "[data-t=\"download-btn\"]",
+      "focusedByTab": true,
+      "before": {
+        "tag": "button",
+        "cls": "t-button t-button--theme-default t-button--variant-outline",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(255, 255, 255)",
+        "boxShadow": "none",
+        "borderColor": "rgb(20, 86, 240)",
+        "borderWidth": "1px",
+        "backgroundColor": "rgb(20, 86, 240)",
+        "color": "rgb(255, 255, 255)",
+        "textDecorationLine": "none"
+      },
+      "after": {
+        "tag": "button",
+        "cls": "t-button t-button--theme-default t-button--variant-outline",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(255, 255, 255)",
+        "boxShadow": "none",
+        "borderColor": "rgb(20, 86, 240)",
+        "borderWidth": "1px",
+        "backgroundColor": "rgb(20, 86, 240)",
+        "color": "rgb(255, 255, 255)",
+        "textDecorationLine": "none"
+      },
+      "diff": {},
+      "changedProps": []
+    },
+    {
+      "label": "upload-button",
+      "sel": ".t-upload button, [class*=\"t-upload\"] button",
+      "focusedByTab": true,
+      "before": {
+        "tag": "button",
+        "cls": "t-button t-button--theme-default t-button--variant-outline",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(255, 255, 255)",
+        "boxShadow": "none",
+        "borderColor": "rgb(20, 86, 240)",
+        "borderWidth": "1px",
+        "backgroundColor": "rgb(20, 86, 240)",
+        "color": "rgb(255, 255, 255)",
+        "textDecorationLine": "none"
+      },
+      "after": {
+        "tag": "button",
+        "cls": "t-button t-button--theme-default t-button--variant-outline",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(145, 145, 145)",
+        "boxShadow": "none",
+        "borderColor": "rgb(83, 116, 193)",
+        "borderWidth": "1px",
+        "backgroundColor": "rgba(20, 86, 240, 0.498)",
+        "color": "rgb(145, 145, 145)",
+        "textDecorationLine": "none"
+      },
+      "diff": {
+        "outlineColor": {
+          "before": "rgb(255, 255, 255)",
+          "after": "rgb(145, 145, 145)"
+        },
+        "borderColor": {
+          "before": "rgb(20, 86, 240)",
+          "after": "rgb(83, 116, 193)"
+        },
+        "backgroundColor": {
+          "before": "rgb(20, 86, 240)",
+          "after": "rgba(20, 86, 240, 0.498)"
+        },
+        "color": {
+          "before": "rgb(255, 255, 255)",
+          "after": "rgb(145, 145, 145)"
+        }
+      },
+      "changedProps": [
+        "outlineColor",
+        "borderColor",
+        "backgroundColor",
+        "color"
+      ]
+    },
+    {
+      "label": "datepicker-input",
+      "sel": "[class*=\"t-date-picker\"] input, .t-input__inner",
+      "focusedByTab": true,
+      "before": {
+        "tag": "input",
+        "cls": "t-input__inner",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(36, 36, 36)",
+        "boxShadow": "none",
+        "borderColor": "rgb(204, 211, 222)",
+        "borderWidth": "1px",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(36, 36, 36)",
+        "textDecorationLine": "none"
+      },
+      "after": {
+        "tag": "input",
+        "cls": "t-input__inner",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(36, 36, 36)",
+        "boxShadow": "none",
+        "borderColor": "rgb(204, 211, 222)",
+        "borderWidth": "1px",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(36, 36, 36)",
+        "textDecorationLine": "none"
+      },
+      "diff": {},
+      "changedProps": []
+    },
+    {
+      "label": "native-button",
+      "sel": "[data-t=\"form-submit\"]",
+      "focusedByTab": true,
+      "before": {
+        "tag": "button",
+        "cls": "",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(255, 255, 255)",
+        "boxShadow": "none",
+        "borderColor": "rgb(20, 86, 240)",
+        "borderWidth": "1px",
+        "backgroundColor": "rgb(20, 86, 240)",
+        "color": "rgb(255, 255, 255)",
+        "textDecorationLine": "none"
+      },
+      "after": {
+        "tag": "button",
+        "cls": "",
+        "outlineStyle": "auto",
+        "outlineWidth": "1px",
+        "outlineColor": "rgb(16, 16, 16)",
+        "boxShadow": "none",
+        "borderColor": "rgb(20, 86, 240)",
+        "borderWidth": "1px",
+        "backgroundColor": "rgb(20, 86, 240)",
+        "color": "rgb(255, 255, 255)",
+        "textDecorationLine": "none"
+      },
+      "diff": {
+        "outlineStyle": {
+          "before": "none",
+          "after": "auto"
+        },
+        "outlineWidth": {
+          "before": "3px",
+          "after": "1px"
+        },
+        "outlineColor": {
+          "before": "rgb(255, 255, 255)",
+          "after": "rgb(16, 16, 16)"
+        }
+      },
+      "changedProps": [
+        "outlineStyle",
+        "outlineWidth",
+        "outlineColor"
+      ]
+    },
+    {
+      "label": "nav-link",
+      "sel": "[data-t=\"nav-item\"]",
+      "focusedByTab": true,
+      "before": {
+        "tag": "a",
+        "cls": "nav-item active",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(20, 86, 240)",
+        "boxShadow": "none",
+        "borderColor": "rgb(20, 86, 240)",
+        "borderWidth": "0px",
+        "backgroundColor": "rgb(227, 237, 255)",
+        "color": "rgb(20, 86, 240)",
+        "textDecorationLine": "none"
+      },
+      "after": {
+        "tag": "a",
+        "cls": "nav-item active",
+        "outlineStyle": "auto",
+        "outlineWidth": "1px",
+        "outlineColor": "rgb(16, 16, 16)",
+        "boxShadow": "none",
+        "borderColor": "rgb(20, 86, 240)",
+        "borderWidth": "0px",
+        "backgroundColor": "rgb(227, 237, 255)",
+        "color": "rgb(20, 86, 240)",
+        "textDecorationLine": "none"
+      },
+      "diff": {
+        "outlineStyle": {
+          "before": "none",
+          "after": "auto"
+        },
+        "outlineWidth": {
+          "before": "3px",
+          "after": "1px"
+        },
+        "outlineColor": {
+          "before": "rgb(20, 86, 240)",
+          "after": "rgb(16, 16, 16)"
+        }
+      },
+      "changedProps": [
+        "outlineStyle",
+        "outlineWidth",
+        "outlineColor"
+      ]
+    }
+  ]
+}

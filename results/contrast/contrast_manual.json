@@ -1,0 +1,66 @@
+{
+  "method": "WCAG 2.x relative luminance, (L1+0.05)/(L2+0.05), no rounding",
+  "computed_at": "2026-12-03T10:36:58.288Z",
+  "cases": [
+    {
+      "id": "topbar-hint",
+      "fg": "#8a94a6",
+      "bg": "#ffffff",
+      "fontSize": "13px normal（正文，需 4.5:1）",
+      "target": 4.5,
+      "source": "styles.css .topbar-hint（axe color-contrast 判定 3.05:1）",
+      "measured_ratio": 3.058,
+      "threshold": 4.5,
+      "verdict": "FAIL",
+      "remediation_candidate": {
+        "hex": "#6e7685",
+        "ratio": 4.572
+      }
+    },
+    {
+      "id": "funnel-bar-gradient-start",
+      "fg": "#ffffff",
+      "bg": "#3a7bfa",
+      "fontSize": "12px normal（正文，需 4.5:1）",
+      "target": 4.5,
+      "source": "styles.css .funnel-bar linear-gradient(90deg, #3a7bfa, #6aa5ff) 起始端",
+      "measured_ratio": 3.894,
+      "threshold": 4.5,
+      "verdict": "FAIL",
+      "remediation_candidate": {
+        "note": "加深渐变末端色",
+        "darkened": {
+          "hex": "#3571e6",
+          "ratio": 4.51
+        }
+      }
+    },
+    {
+      "id": "funnel-bar-gradient-end",
+      "fg": "#ffffff",
+      "bg": "#6aa5ff",
+      "fontSize": "12px normal（正文，需 4.5:1）",
+      "target": 4.5,
+      "source": "styles.css .funnel-bar linear-gradient(90deg, #3a7bfa, #6aa5ff) 末端（最浅，最不利）",
+      "measured_ratio": 2.488,
+      "threshold": 4.5,
+      "verdict": "FAIL",
+      "remediation_candidate": {
+        "note": "加深渐变末端色",
+        "darkened": {
+          "hex": "#4c77b8",
+          "ratio": 4.528
+        }
+      }
+    },
+    {
+      "id": "topbar-hint-candidate",
+      "fg": "#5d6679",
+      "bg": "#ffffff",
+      "target": 4.5,
+      "measured_ratio": 5.766,
+      "verdict": "PASS",
+      "note": "候选修复色（用于 .topbar-hint），与白底对比度需 ≥ 4.5:1"
+    }
+  ]
+}

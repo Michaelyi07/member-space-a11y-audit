@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.vite/
+*.log
+.DS_Store
+Thumbs.db
+workbench/test-results/
+workbench/playwright-report/
+
+# 提交正文与派生提交脚本（含占位符/本机路径），不随公开仓库分发
+solution_text.txt
+evidence/submit_*.py

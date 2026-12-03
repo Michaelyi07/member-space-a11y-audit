@@ -1,0 +1,213 @@
+{
+  "run_at": "2026-12-03T10:36:56.047Z",
+  "method": "CDP Accessibility.getFullAXTree (Chromium AX engine)",
+  "caveat": "Static AX-tree analysis, not a human screen-reader session",
+  "cases": [
+    {
+      "page": "quotation",
+      "route": "http://localhost:5173/#/quotation",
+      "errorText": "校验失败：名称与类型必填",
+      "axTreeExcerpt": [
+        {
+          "nodeId": "4",
+          "role": "textbox",
+          "name": "名称（必填）",
+          "ignored": false,
+          "properties": [
+            "invalid=false",
+            "focusable=true",
+            "editable=plaintext",
+            "settable=true",
+            "multiline=false",
+            "readonly=false",
+            "required=false"
+          ]
+        },
+        {
+          "nodeId": "6",
+          "role": "textbox",
+          "name": "备注（选填）",
+          "ignored": false,
+          "properties": [
+            "invalid=false",
+            "focusable=true",
+            "editable=plaintext",
+            "settable=true",
+            "multiline=true",
+            "readonly=false",
+            "required=false"
+          ]
+        },
+        {
+          "nodeId": "8",
+          "role": "button",
+          "name": "提交表单",
+          "ignored": false,
+          "properties": [
+            "invalid=false",
+            "focusable=true",
+            "focused=true"
+          ]
+        },
+        {
+          "nodeId": "147",
+          "role": "StaticText",
+          "name": "校验失败：名称与类型必填",
+          "ignored": false,
+          "properties": []
+        },
+        {
+          "nodeId": "145",
+          "role": "StaticText",
+          "name": "提交表单",
+          "ignored": false,
+          "properties": []
+        },
+        {
+          "nodeId": "-1000000050",
+          "role": "InlineTextBox",
+          "name": "校验失败：名称与类型必填",
+          "ignored": false,
+          "properties": []
+        },
+        {
+          "nodeId": "140",
+          "role": "option",
+          "name": "类型（必填）",
+          "ignored": false,
+          "properties": [
+            "disabled=true"
+          ]
+        },
+        {
+          "nodeId": "-1000000049",
+          "role": "InlineTextBox",
+          "name": "提交表单",
+          "ignored": false,
+          "properties": []
+        }
+      ],
+      "liveRegionsInPage": [],
+      "formControlAria": [
+        {
+          "name": "name",
+          "ariaDescribedby": null,
+          "ariaInvalid": null
+        },
+        {
+          "name": "kind",
+          "ariaDescribedby": null,
+          "ariaInvalid": null
+        },
+        {
+          "name": "note",
+          "ariaDescribedby": null,
+          "ariaInvalid": null
+        }
+      ]
+    },
+    {
+      "page": "settings",
+      "route": "http://localhost:5173/#/settings",
+      "errorText": "校验失败：名称与类型必填",
+      "axTreeExcerpt": [
+        {
+          "nodeId": "206",
+          "role": "textbox",
+          "name": "名称（必填）",
+          "ignored": false,
+          "properties": [
+            "invalid=false",
+            "focusable=true",
+            "editable=plaintext",
+            "settable=true",
+            "multiline=false",
+            "readonly=false",
+            "required=false"
+          ]
+        },
+        {
+          "nodeId": "207",
+          "role": "textbox",
+          "name": "备注（选填）",
+          "ignored": false,
+          "properties": [
+            "invalid=false",
+            "focusable=true",
+            "editable=plaintext",
+            "settable=true",
+            "multiline=true",
+            "readonly=false",
+            "required=false"
+          ]
+        },
+        {
+          "nodeId": "210",
+          "role": "button",
+          "name": "提交表单",
+          "ignored": false,
+          "properties": [
+            "invalid=false",
+            "focusable=true",
+            "focused=true"
+          ]
+        },
+        {
+          "nodeId": "262",
+          "role": "StaticText",
+          "name": "校验失败：名称与类型必填",
+          "ignored": false,
+          "properties": []
+        },
+        {
+          "nodeId": "260",
+          "role": "StaticText",
+          "name": "提交表单",
+          "ignored": false,
+          "properties": []
+        },
+        {
+          "nodeId": "-1000000095",
+          "role": "InlineTextBox",
+          "name": "校验失败：名称与类型必填",
+          "ignored": false,
+          "properties": []
+        },
+        {
+          "nodeId": "255",
+          "role": "option",
+          "name": "类型（必填）",
+          "ignored": false,
+          "properties": [
+            "disabled=true"
+          ]
+        },
+        {
+          "nodeId": "-1000000094",
+          "role": "InlineTextBox",
+          "name": "提交表单",
+          "ignored": false,
+          "properties": []
+        }
+      ],
+      "liveRegionsInPage": [],
+      "formControlAria": [
+        {
+          "name": "name",
+          "ariaDescribedby": null,
+          "ariaInvalid": null
+        },
+        {
+          "name": "kind",
+          "ariaDescribedby": null,
+          "ariaInvalid": null
+        },
+        {
+          "name": "note",
+          "ariaDescribedby": null,
+          "ariaInvalid": null
+        }
+      ]
+    }
+  ]
+}

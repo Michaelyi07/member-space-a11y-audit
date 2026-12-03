@@ -1,0 +1,117 @@
+{
+  "base": "http://localhost:5173",
+  "run_at": "2026-12-03T10:36:12.178Z",
+  "pages": [
+    {
+      "page": "members",
+      "url": "http://localhost:5173/#/members",
+      "lighthouse_version": "12.8.2",
+      "chrome_version": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "accessibility_score": 0.91,
+      "failed_audits": [
+        "color-contrast",
+        "select-name"
+      ]
+    },
+    {
+      "page": "member-360",
+      "url": "http://localhost:5173/#/member-360",
+      "lighthouse_version": "12.8.2",
+      "chrome_version": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "accessibility_score": 0.9,
+      "failed_audits": [
+        "color-contrast",
+        "select-name"
+      ]
+    },
+    {
+      "page": "sop-exec",
+      "url": "http://localhost:5173/#/sop-exec",
+      "lighthouse_version": "12.8.2",
+      "chrome_version": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "accessibility_score": 0.9,
+      "failed_audits": [
+        "color-contrast",
+        "select-name"
+      ]
+    },
+    {
+      "page": "opportunity-kanban",
+      "url": "http://localhost:5173/#/opportunity-kanban",
+      "lighthouse_version": "12.8.2",
+      "chrome_version": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "accessibility_score": 0.88,
+      "failed_audits": [
+        "color-contrast",
+        "heading-order",
+        "select-name"
+      ]
+    },
+    {
+      "page": "bd-funnel",
+      "url": "http://localhost:5173/#/bd-funnel",
+      "lighthouse_version": "12.8.2",
+      "chrome_version": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "accessibility_score": 0.9,
+      "failed_audits": [
+        "color-contrast",
+        "select-name"
+      ]
+    },
+    {
+      "page": "quotation",
+      "url": "http://localhost:5173/#/quotation",
+      "lighthouse_version": "12.8.2",
+      "chrome_version": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "accessibility_score": 0.91,
+      "failed_audits": [
+        "color-contrast",
+        "select-name"
+      ]
+    },
+    {
+      "page": "room-status",
+      "url": "http://localhost:5173/#/room-status",
+      "lighthouse_version": "12.8.2",
+      "chrome_version": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "accessibility_score": 0.9,
+      "failed_audits": [
+        "color-contrast",
+        "select-name"
+      ]
+    },
+    {
+      "page": "dashboard",
+      "url": "http://localhost:5173/#/dashboard",
+      "lighthouse_version": "12.8.2",
+      "chrome_version": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "accessibility_score": 0.9,
+      "failed_audits": [
+        "color-contrast",
+        "select-name"
+      ]
+    },
+    {
+      "page": "settings",
+      "url": "http://localhost:5173/#/settings",
+      "lighthouse_version": "12.8.2",
+      "chrome_version": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "accessibility_score": 0.9,
+      "failed_audits": [
+        "color-contrast",
+        "select-name"
+      ]
+    },
+    {
+      "page": "messages",
+      "url": "http://localhost:5173/#/messages",
+      "lighthouse_version": "12.8.2",
+      "chrome_version": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "accessibility_score": 0.9,
+      "failed_audits": [
+        "color-contrast",
+        "select-name"
+      ]
+    }
+  ]
+}
