@@ -1,0 +1,33 @@
+{
+  "ts": "2026-12-03T12:12:49+00:00",
+  "http": 200,
+  "raw": {
+    "success": true,
+    "data": {
+      "would_pass": false,
+      "defects": [
+        {
+          "check": "critic:correctness",
+          "verdict": "fail",
+          "detail": "The solution incorrectly maps the Kanban drag-and-drop keyboard alternative failure to WCAG 2.1.1 (Keyboard No Exception) instead of 2.5.7 (Dragging Movements), which is the specific AA criterion for providing alternatives to drag actions; additionally, while the axe 'color-contrast' rule is cited, the focus visibility failure (zero style change) is not explicitly shown as an axe rule violation in"
+        },
+        {
+          "check": "critic:reproducibility",
+          "verdict": "fail",
+          "detail": "The solution claims an offline-reproducible mock workbench (`workbench/`) is included in the repository and provides a `run_all.sh` script, but the verification logs (e.g., `node scripts/scan.mjs`) imply the audit scripts exist in the root, while the file structure table only lists scripts under `workbench/scripts/`, creating a path ambiguity that would break a strict `bash evidence/run_all.sh` ex"
+        }
+      ],
+      "critic": {
+        "passed": false,
+        "score": 4,
+        "blocked_by": [
+          "correctness",
+          "reproducibility"
+        ],
+        "reason": "blocked by lens(es): correctness, reproducibility"
+      },
+      "note": "dry-run only — nothing was submitted; the formal review may still differ"
+    },
+    "error": null
+  }
+}

@@ -106,7 +106,7 @@
 
 ## A11Y-009 kanban 卡片无键盘可达与无键盘替代路径（Critical）
 
-- **WCAG SC**：2.1.1 Keyboard — Level A
+- **WCAG SC**：2.1.1 Keyboard — Level A（本审计范围为订单指定的 WCAG 2.1 AA，2.1 体系下的正确映射；前瞻说明：WCAG 2.2 新增的 **2.5.7 Dragging Movements（AA）** 对同一失败给出更具体的判定，2.5.7 不在 2.1 准则集内，客户升级 2.2 时同一问题将同时命中 2.5.7）
 - **实测证据**：卡片元素为 `<div class="kanban-card" draggable data-t="kanban-card-…">`，`tabIndex < 0`、无 `tabindex` 属性、无 `role`；在商机看板页连续按 **200 次 Tab 未曾聚焦到任何一张卡片**（`tabWalkCardFocused: false`），因此也无从执行 Enter/Space/方向键的移动操作（`moveAttempt: null`）。看板列仅绑定 HTML5 `onDragStart/onDrop`（鼠标拖拽）。
 - **组件文件**：`workbench/src/pages/BizPages.tsx:60`（卡片）、`:47-58`（列的 onDrop 落位逻辑）
 - **修复建议**：提供键盘替代路径（订单点名「keyboard alternative for kanban drag-and-drop」）：① 卡片加 `tabindex="0"` + `role="button"` + `aria-roledescription="可拖拽卡片"`；② 卡片内提供「移动到上一列 / 下一列」按钮（或 Enter 进入移动模式后用方向键选择目标列），移动结果通过状态消息播报（配合 A11Y-005 的 live region 方案）；③ 目标列声明为可接收落点的 droppable 区域并暴露 `aria-dropeffect`/等效语义。

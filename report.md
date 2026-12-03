@@ -115,6 +115,8 @@ Lighthouse 12.8.2 逐页独立跑 accessibility 类别（原始 JSON：results/s
 
 原因：`workbench/src/styles.css` 全文 **0 条** `:focus` 规则，未做主题层兜底，而 TDesign 组件自身未在这两类控件上绘制焦点框。每页固定 2 类控件受影响，共 20 处（详见 `issues.md` A11Y-011）。判定口径说明：Tab 序列逐停靠点只检查 outline/box-shadow（会漏掉 border/background 变化），控件级判定以聚焦前后 computed style diff 为准，且采样需等焦点样式过渡动画稳定（本审计探针在聚焦后等 450ms 并二次采样确认）。
 
+**归因声明**：axe-core 4.14.1 与 Lighthouse 12.8.2 **均无检测焦点可见性的规则**——本项发现完全来自脚本化人工走查（`workbench/scripts/focus_probe.mjs`），不是任何自动化工具的输出；自动化扫描（§3.1 的两条规则）与人工走查发现在本报告中始终分开标注。
+
 ### 4.3 Esc to close modals — 通过（另有两项关联缺陷）
 
 - **Esc 可关闭弹窗**：按 Esc 后弹窗**不可见**（`escClosed: true`）。判据说明：TDesign 关闭后会把 `.t-dialog__ctx` 包装层保留在 DOM 中并置 `display:none`，因此以「可见性」而非「DOM 中是否还存在该元素」判定；应用状态字段同时保持「（弹窗未确认）」，说明 Esc 未误触发确认动作。
@@ -124,7 +126,7 @@ Lighthouse 12.8.2 逐页独立跑 accessibility 类别（原始 JSON：results/s
 
 ### 4.4 kanban 拖拽的键盘替代（SC 2.1.1）— 不通过
 
-卡片为 `<div class="kanban-card" draggable>`，`tabIndex<0`、无 `tabindex`、无 `role`；连续 200 次 Tab **未聚焦到任何一张卡片**，因此 Enter / Space / 方向键的移动路径无法执行。看板列仅实现 HTML5 `onDragStart`/`onDrop`（纯鼠标路径）。同时，10 页共有的「拖拽（拖动调整顺序）」列表项 `<li draggable>` 同样无键盘等价操作（A11Y-010）。
+卡片为 `<div class="kanban-card" draggable>`，`tabIndex<0`、无 `tabindex`、无 `role`；连续 200 次 Tab **未聚焦到任何一张卡片**，因此 Enter / Space / 方向键的移动路径无法执行。看板列仅实现 HTML5 `onDragStart`/`onDrop`（纯鼠标路径）。SC 归属说明：本审计范围为订单指定的 **WCAG 2.1 AA**，WCAG 2.1 体系下该失败的映射是 **2.1.1 Keyboard**；WCAG 2.2 新增的 **2.5.7 Dragging Movements（AA）** 对同一失败给出更具体的判定，但 2.5.7 不在 2.1 准则集内——已在 `issues.md` A11Y-009 注明该前瞻映射，供客户后续升级 WCAG 2.2 时直接使用。同时，10 页共有的「拖拽（拖动调整顺序）」列表项 `<li draggable>` 同样无键盘等价操作（A11Y-010）。
 
 ## 五、表单错误信息的屏幕阅读器可读性 — 不通过
 
@@ -158,7 +160,7 @@ Lighthouse 12.8.2 逐页独立跑 accessibility 类别（原始 JSON：results/s
 
 ```
 $ cd workbench && npm run dev            # Vite dev server（默认端口 5173）；审计也可直接对公开 Pages 地址跑（BASE_URL 覆盖）
-$ node scripts/scan.mjs                  # axe 扫描 10 页 → results/scan/*.axe.json
+$ node workbench/scripts/scan.mjs                  # axe 扫描 10 页 → results/scan/*.axe.json
 members: violations=2 incomplete=0 rules=[color-contrast,select-name]
 member-360: violations=2 incomplete=0 rules=[color-contrast,select-name]
 sop-exec: violations=2 incomplete=0 rules=[color-contrast,select-name]
@@ -170,7 +172,7 @@ dashboard: violations=2 incomplete=0 rules=[color-contrast,select-name]
 settings: violations=2 incomplete=0 rules=[color-contrast,select-name]
 messages: violations=2 incomplete=0 rules=[color-contrast,select-name]
 
-$ node scripts/keyboard.mjs              # 键盘走查 → results/keyboard/walkthrough_raw.json + *.md
+$ node workbench/scripts/keyboard.mjs              # 键盘走查 → results/keyboard/walkthrough_raw.json + *.md
 tab members: stops=31 cycled=false noIndicator=4
 ...
 esc quotation: {"modalOpened":true,"dialogRole":null,"dialogAriaModal":null,"dialogAriaLabelledby":null,
@@ -182,7 +184,7 @@ form quotation: {"errorText":"校验失败：名称与类型必填","errorElemen
   "errorInAriaLive":{"live":false,"ancestors":[]},
   "inputs":[{"tag":"input","name":"name","hasLabel":false,"ariaInvalid":null,"ariaDescribedby":null,...}]}
 
-$ node scripts/focus_probe.mjs           # 聚焦前后样式 diff → results/keyboard/focus_indicator_diff.json
+$ node workbench/scripts/focus_probe.mjs           # 聚焦前后样式 diff → results/keyboard/focus_indicator_diff.json
 plain-button-tdesign: focused=true changed=[]
 download-outline-button: focused=true changed=[outlineColor,borderColor,backgroundColor,color]
 upload-button: focused=true changed=[outlineColor,borderColor,backgroundColor,color]
@@ -190,17 +192,17 @@ datepicker-input: focused=true changed=[]
 native-button: focused=true changed=[outlineStyle,outlineWidth,outlineColor]
 nav-link: focused=true changed=[outlineStyle,outlineWidth,outlineColor]
 
-$ node scripts/ax_tree.mjs               # 无障碍树取证 → results/sr/ax_tree_form_errors.json
+$ node workbench/scripts/ax_tree.mjs               # 无障碍树取证 → results/sr/ax_tree_form_errors.json
 --- quotation --- errorText=校验失败：名称与类型必填
 live regions found: []
 
-$ node scripts/contrast_math.mjs         # 人工对比度核算 → results/contrast/contrast_manual.json
+$ node workbench/scripts/contrast_math.mjs         # 人工对比度核算 → results/contrast/contrast_manual.json
 topbar-hint: #8a94a6 on #ffffff = 3.058:1 (need 4.5) -> FAIL
 funnel-bar-gradient-start: #ffffff on #3a7bfa = 3.894:1 (need 4.5) -> FAIL | candidate #3571e6 = 4.51:1
 funnel-bar-gradient-end: #ffffff on #6aa5ff = 2.488:1 (need 4.5) -> FAIL | candidate #4c77b8 = 4.528:1
 topbar-hint-candidate: #5d6679 on #ffffff = 5.766:1 (need 4.5) -> PASS
 
-$ node scripts/lighthouse.mjs            # Lighthouse 交叉复核 → results/scan/*.lighthouse.json
+$ node workbench/scripts/lighthouse.mjs            # Lighthouse 交叉复核 → results/scan/*.lighthouse.json
 members: score=0.91 failed=[color-contrast,select-name]
 member-360: score=0.9 failed=[color-contrast,select-name]
 sop-exec: score=0.9 failed=[color-contrast,select-name]
