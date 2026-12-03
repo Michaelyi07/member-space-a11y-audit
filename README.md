@@ -57,7 +57,7 @@ cd workbench && npm run build     # 本次实测：✓ 3908 modules transformed�
 | `workbench/scripts/ax_tree.mjs` | Chromium 无障碍树（CDP `Accessibility.getFullAXTree`）取证表单错误暴露链路 | `results/sr/ax_tree_form_errors.json` |
 | `workbench/scripts/contrast_math.mjs` | WCAG 公式人工对比度核算 + 候选修复色 | `results/contrast/contrast_manual.json` |
 | `workbench/scripts/build_records.mjs` | 由原始 JSON 生成逐页走查记录（保证文档与实测一致） | `results/keyboard/members.md` 等 10 个逐页文件 |
-| `evidence/run_all.sh` | 一键复现全部取证并留存原始输出 | `evidence/logs/*.log` |
+| `evidence/run_all.sh` | 一键复现全部取证并留存原始输出 | evidence/logs/ 目录（00-environment.txt 与 01–08 各命令日志） |
 
 用法（dev server 需已启动）：
 

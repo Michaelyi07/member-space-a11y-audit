@@ -1,0 +1,20 @@
+### command: node workbench/scripts/keyboard.mjs
+### started_at: 2026-12-03T11:15:45Z
+tab members: stops=31 cycled=false noIndicator=4
+tab member-360: stops=22 cycled=false noIndicator=4
+tab sop-exec: stops=26 cycled=false noIndicator=4
+tab opportunity-kanban: stops=22 cycled=false noIndicator=4
+tab bd-funnel: stops=22 cycled=true noIndicator=4
+tab quotation: stops=21 cycled=false noIndicator=4
+tab room-status: stops=23 cycled=false noIndicator=4
+tab dashboard: stops=22 cycled=false noIndicator=4
+tab settings: stops=24 cycled=false noIndicator=4
+tab messages: stops=22 cycled=true noIndicator=4
+esc quotation: {"modalOpened":true,"dialogRole":null,"dialogAriaModal":null,"dialogAriaLabelledby":null,"focusMovedIntoDialog":false,"focusTagAfterOpen":"DIV","tabStaysInside":{"inside":false,"tag":"BODY","dataT":null},"escClosed":false,"focusAfterEsc":"BODY"}
+esc settings: {"modalOpened":true,"dialogRole":null,"dialogAriaModal":null,"dialogAriaLabelledby":null,"focusMovedIntoDialog":false,"focusTagAfterOpen":"DIV","tabStaysInside":{"inside":false,"tag":"BODY","dataT":null},"escClosed":false,"focusAfterEsc":"BODY"}
+kanban: {"static":{"cardFocusable":"tabIndex<0","cardTag":"DIV","cardHasRole":null,"cardHasTabindex":false,"columns":["kanban-col-待跟进","kanban-col-进行中","kanban-col-已结单"]},"tabWalkCardFocused":false,"tabsBeforeCardFocus":null,"moveAttempt":null}
+form quotation: {"errorText":"校验失败：名称与类型必填","errorElementHasRole":null,"errorInAriaLive":{"live":false,"ancestors":[]},"inputs":[{"tag":"input","name":"name","hasLabel":false,"ariaInvalid":null,"ariaDescribedby":null,"ariaErrormessage":null,"requiredAttr":false,"ariaRequired":null},{"tag":"select","name":"kind","hasLabel":false,"ariaInvalid":null,"ariaDescribedby":null,"ariaErrormessage":null,"requiredAttr":false,"ariaRequired":null},{"tag":"textarea","name":"note","hasLabel":false,"ariaInvalid":null,"ariaDescribedby":null,"ariaErrormessage":null,"requiredAttr":false,"ariaRequired":null}]}
+form settings: {"errorText":"校验失败：名称与类型必填","errorElementHasRole":null,"errorInAriaLive":{"live":false,"ancestors":[]},"inputs":[{"tag":"input","name":"name","hasLabel":false,"ariaInvalid":null,"ariaDescribedby":null,"ariaErrormessage":null,"requiredAttr":false,"ariaRequired":null},{"tag":"select","name":"kind","hasLabel":false,"ariaInvalid":null,"ariaDescribedby":null,"ariaErrormessage":null,"requiredAttr":false,"ariaRequired":null},{"tag":"textarea","name":"note","hasLabel":false,"ariaInvalid":null,"ariaDescribedby":null,"ariaErrormessage":null,"requiredAttr":false,"ariaRequired":null}]}
+DONE
+### exit_code: 0
+### finished_at: 2026-12-03T11:16:15Z

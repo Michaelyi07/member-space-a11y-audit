@@ -1,0 +1,159 @@
+### command: node workbench/scripts/ax_tree.mjs
+### started_at: 2026-12-03T11:16:41Z
+--- quotation --- errorText=校验失败：名称与类型必填
+live regions found: []
+ax nodes mentioning error/labels: [
+ {
+  "nodeId": "4",
+  "role": "textbox",
+  "name": "名称（必填）",
+  "ignored": false,
+  "properties": [
+   "invalid=false",
+   "focusable=true",
+   "editable=plaintext",
+   "settable=true",
+   "multiline=false",
+   "readonly=false",
+   "required=false"
+  ]
+ },
+ {
+  "nodeId": "6",
+  "role": "textbox",
+  "name": "备注（选填）",
+  "ignored": false,
+  "properties": [
+   "invalid=false",
+   "focusable=true",
+   "editable=plaintext",
+   "settable=true",
+   "multiline=true",
+   "readonly=false",
+   "required=false"
+  ]
+ },
+ {
+  "nodeId": "9",
+  "role": "button",
+  "name": "提交表单",
+  "ignored": false,
+  "properties": [
+   "invalid=false",
+   "focusable=true",
+   "focused=true"
+  ]
+ },
+ {
+  "nodeId": "147",
+  "role": "StaticText",
+  "name": "校验失败：名称与类型必填",
+  "ignored": false,
+  "properties": []
+ },
+ {
+  "nodeId": "145",
+  "role": "StaticText",
+  "name": "提交表单",
+  "ignored": false,
+  "properties": []
+ },
+ {
+  "nodeId": "-1000000050",
+  "role": "InlineTextBox",
+  "name": "校验失败：名称与类型必填",
+  "ignored": false,
+  "properties": []
+ },
+ {
+  "nodeId": "140",
+  "role": "option",
+  "name": "类型（必填）",
+  "ignored": false,
+  "properties": [
+   "disabled=true"
+  ]
+ },
+ {
+  "nodeId": "-1000000049",
+  "role": "InlineTe
+--- settings --- errorText=校验失败：名称与类型必填
+live regions found: []
+ax nodes mentioning error/labels: [
+ {
+  "nodeId": "206",
+  "role": "textbox",
+  "name": "名称（必填）",
+  "ignored": false,
+  "properties": [
+   "invalid=false",
+   "focusable=true",
+   "editable=plaintext",
+   "settable=true",
+   "multiline=false",
+   "readonly=false",
+   "required=false"
+  ]
+ },
+ {
+  "nodeId": "207",
+  "role": "textbox",
+  "name": "备注（选填）",
+  "ignored": false,
+  "properties": [
+   "invalid=false",
+   "focusable=true",
+   "editable=plaintext",
+   "settable=true",
+   "multiline=true",
+   "readonly=false",
+   "required=false"
+  ]
+ },
+ {
+  "nodeId": "211",
+  "role": "button",
+  "name": "提交表单",
+  "ignored": false,
+  "properties": [
+   "invalid=false",
+   "focusable=true",
+   "focused=true"
+  ]
+ },
+ {
+  "nodeId": "263",
+  "role": "StaticText",
+  "name": "校验失败：名称与类型必填",
+  "ignored": false,
+  "properties": []
+ },
+ {
+  "nodeId": "261",
+  "role": "StaticText",
+  "name": "提交表单",
+  "ignored": false,
+  "properties": []
+ },
+ {
+  "nodeId": "-1000000095",
+  "role": "InlineTextBox",
+  "name": "校验失败：名称与类型必填",
+  "ignored": false,
+  "properties": []
+ },
+ {
+  "nodeId": "256",
+  "role": "option",
+  "name": "类型（必填）",
+  "ignored": false,
+  "properties": [
+   "disabled=true"
+  ]
+ },
+ {
+  "nodeId": "-1000000094",
+  "role": "In
+DONE
+### exit_code: 0
+### finished_at: 2026-12-03T11:16:55Z

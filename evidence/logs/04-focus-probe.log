@@ -1,0 +1,11 @@
+### command: node workbench/scripts/focus_probe.mjs
+### started_at: 2026-12-03T11:16:16Z
+plain-button-tdesign: focused=true changed=[]
+download-outline-button: focused=true changed=[outlineColor,borderColor,backgroundColor,color]
+upload-button: focused=true changed=[]
+datepicker-input: focused=true changed=[]
+native-button: focused=true changed=[outlineStyle,outlineWidth,outlineColor]
+nav-link: focused=true changed=[outlineStyle,outlineWidth,outlineColor]
+DONE
+### exit_code: 0
+### finished_at: 2026-12-03T11:16:40Z
