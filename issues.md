@@ -60,7 +60,7 @@
 ## A11Y-003 「类型」下拉框无可访问名称（Critical）
 
 - **WCAG SC**：4.1.2 Name, Role, Value — Level A
-- **实测证据**：axe `select-name`（impact=critical，tags `wcag2a`/`wcag412`）在全部 10 页各报 1 节点：
+- **实测证据**：axe `select-name`（impact=critical，tags `wcag2a`/`wcag412`）在全部 10 页命中（9 页各报 1 节点；房态页因含两个下拉框报 2 节点）：
   `<select name="kind" data-t="form-select">`；失败摘要列出「Element does not have an implicit (wrapped) <label>」「does not have an explicit <label>」「aria-label attribute does not exist or is empty」「aria-labelledby … does not exist」「Element has no …」。
   AX 树中该控件 `role=combobox` 的 `name` 为空。
 - **组件文件**：`workbench/src/components/CheckZone.tsx:75`
