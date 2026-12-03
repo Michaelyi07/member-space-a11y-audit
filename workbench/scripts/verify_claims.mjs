@@ -70,7 +70,7 @@ check('问题编号连续且唯一', 'true', String(new Set((issues.match(/^## A
 check('报告声明问题数', '12 类问题', report.includes('12 类问题') ? '12 类问题' : '不匹配', 'report.md');
 check('正文声明问题数', '12 类问题', body.includes('12 类问题') ? '12 类问题' : '不匹配', 'solution_text.txt');
 check('报告不残留"Esc 不关闭"表述', '无', /Esc 不关闭/.test(report + issues + body) ? '有' : '无', 'report/issues/body');
-check('正文不残留 A11Y-007/A11Y-014 编号', '无', /A11Y-007|A11Y-014/.test(report + issues + body) ? '有' : '无', 'report/issues/body');
+check('正文不残留已撤销的 A11Y-014 编号', '无', /A11Y-014/.test(report + issues + body) ? '有' : '无', 'report/issues/body');
 
 // ---------- 2. 点名文件可取回 ----------
 // 可取回集合 = 已跟踪 ∪ 未跟踪未忽略（后者即"下次提交将包含的文件"，对账脚本自身的日志属此类）

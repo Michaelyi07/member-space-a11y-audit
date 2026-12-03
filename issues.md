@@ -16,12 +16,12 @@
 | A11Y-004 | 1.3.1 / 3.3.2 / 4.1.2 | Moderate | 名称/备注输入控件仅以 placeholder 充当标签 | 全部 10 页 | 人工走查（axe 未报，见注1） |
 | A11Y-005 | 4.1.3 Status Messages / 3.3.1 Error Identification | Serious | 校验错误不是状态消息，字段与错误无程序化关联 | 全部 10 页 | AX 树取证 + 人工走查 |
 | A11Y-006 | 4.1.2 Name, Role, Value | Serious | 弹窗无 `role="dialog"` / `aria-modal` / `aria-labelledby`，读屏识别为普通容器 | 全部 10 页 | AX 树取证 + 人工走查 |
-| A11Y-008 | 2.4.3 Focus Order（关联实践项） | Moderate | 模态弹窗打开期间，Tab 第 3 步即逃逸到弹窗外的背景内容（无焦点约束） | 全部 10 页 | 人工走查（焦点轨迹） |
-| A11Y-009 | 2.1.1 Keyboard | Critical | kanban 卡片无键盘可达性，也无键盘替代路径 | 商机看板 | 人工走查（200 次 Tab 未聚焦到任一卡片） |
-| A11Y-010 | 2.1.1 Keyboard | Serious | 「拖拽（拖动调整顺序）」列表项无键盘替代路径 | 全部 10 页 | 人工走查 |
-| A11Y-011 | 2.4.7 Focus Visible / 1.4.11 Non-text Contrast | Serious | TDesign 默认按钮/日期输入框在键盘聚焦时无任何可见变化 | 全部 10 页 | 人工走查（聚焦前后样式 diff，等动画稳定后采样） |
-| A11Y-012 | 2.4.7 Focus Visible / 1.4.11 Non-text Contrast | Moderate | 焦点指示器候选色与背景对比度需 ≥ 3:1（本项为修复配套约束） | 全部 10 页 | 人工核算 |
-| A11Y-013 | 1.3.1 Info and Relationships | Minor | 商机看板标题层级跳跃（h2 → h4，跳过 h3） | 商机看板 | Lighthouse heading-order |
+| A11Y-007 | 2.4.3 Focus Order（关联实践项） | Moderate | 模态弹窗打开期间，Tab 第 3 步即逃逸到弹窗外的背景内容（无焦点约束） | 全部 10 页 | 人工走查（焦点轨迹） |
+| A11Y-008 | 2.1.1 Keyboard | Critical | kanban 卡片无键盘可达性，也无键盘替代路径 | 商机看板 | 人工走查（200 次 Tab 未聚焦到任一卡片） |
+| A11Y-009 | 2.1.1 Keyboard | Serious | 「拖拽（拖动调整顺序）」列表项无键盘替代路径 | 全部 10 页 | 人工走查 |
+| A11Y-010 | 2.4.7 Focus Visible / 1.4.11 Non-text Contrast | Serious | TDesign 默认按钮/日期输入框在键盘聚焦时无任何可见变化 | 全部 10 页 | 人工走查（聚焦前后样式 diff，等动画稳定后采样） |
+| A11Y-011 | 2.4.7 Focus Visible / 1.4.11 Non-text Contrast | Moderate | 焦点指示器候选色与背景对比度需 ≥ 3:1（本项为修复配套约束） | 全部 10 页 | 人工核算 |
+| A11Y-012 | 1.3.1 Info and Relationships | Minor | 商机看板标题层级跳跃（h2 → h4，跳过 h3） | 商机看板 | Lighthouse heading-order |
 
 ## 已验证通过项（同样留证，避免只报问题不报通过）
 
@@ -96,7 +96,7 @@
 - **修复建议**：给 Dialog 补 `role="dialog"` + `aria-modal="true"` + `aria-labelledby`（指向标题元素 id），或改用 TDesign 版本中已提供该语义的高可访问封装；同时确认标题文本为可读名称。
 - **验证方式**：修复后 `document.querySelectorAll('[role="dialog"]').length === 1`，且 AX 树中该节点 role=dialog、name 非空。
 
-## A11Y-008 模态弹窗打开期间 Tab 逃逸到背景内容（Moderate）
+## A11Y-007 模态弹窗打开期间 Tab 逃逸到背景内容（Moderate）
 
 - **WCAG SC**：2.4.3 Focus Order — Level A（关联实践项：模态对话框应在打开期间约束焦点，背景内容不应在对话框未关闭时仍可被键盘操作）
 - **实测证据**：弹窗打开后焦点落在外层容器 `.t-dialog__ctx`（`tabindex="0"`，AX 树中该节点 `focused=true`，即焦点**确实进入**了弹窗容器）；随后连续 Tab 的轨迹为 `BUTTON:取消(inDlg) → BUTTON:确认(inDlg) → BODY(OUTSIDE)`，**第 3 步即逃逸到弹窗外的背景内容**（`focusEscapedToBackground: true`）。两处含弹窗的页面复现一致（`results/keyboard/walkthrough_raw.json` → `esc-modal-*`）。
@@ -104,7 +104,7 @@
 - **修复建议**：为弹窗实现焦点约束（focus trap）——Tab/Shift+Tab 在弹窗内循环；关闭后把焦点归还触发按钮「打开弹窗」；同时可加 `aria-modal="true"`（与 A11Y-006 一并修）。
 - **验证方式**：修复后重跑 `node workbench/scripts/keyboard.mjs`，`tabTrail` 应始终含 `(inDlg)`，`focusEscapedToBackground` 应为 `false`。
 
-## A11Y-009 kanban 卡片无键盘可达与无键盘替代路径（Critical）
+## A11Y-008 kanban 卡片无键盘可达与无键盘替代路径（Critical）
 
 - **WCAG SC**：2.1.1 Keyboard — Level A（本审计范围为订单指定的 WCAG 2.1 AA，2.1 体系下的正确映射；前瞻说明：WCAG 2.2 新增的 **2.5.7 Dragging Movements（AA）** 对同一失败给出更具体的判定，2.5.7 不在 2.1 准则集内，客户升级 2.2 时同一问题将同时命中 2.5.7）
 - **实测证据**：卡片元素为 `<div class="kanban-card" draggable data-t="kanban-card-…">`，`tabIndex < 0`、无 `tabindex` 属性、无 `role`；在商机看板页连续按 **200 次 Tab 未曾聚焦到任何一张卡片**（`tabWalkCardFocused: false`），因此也无从执行 Enter/Space/方向键的移动操作（`moveAttempt: null`）。看板列仅绑定 HTML5 `onDragStart/onDrop`（鼠标拖拽）。
@@ -112,7 +112,7 @@
 - **修复建议**：提供键盘替代路径（订单点名「keyboard alternative for kanban drag-and-drop」）：① 卡片加 `tabindex="0"` + `role="button"` + `aria-roledescription="可拖拽卡片"`；② 卡片内提供「移动到上一列 / 下一列」按钮（或 Enter 进入移动模式后用方向键选择目标列），移动结果通过状态消息播报（配合 A11Y-005 的 live region 方案）；③ 目标列声明为可接收落点的 droppable 区域并暴露 `aria-dropeffect`/等效语义。
 - **验证方式**：修复后重跑 `node workbench/scripts/keyboard.mjs`，`tabWalkCardFocused` 应为 `true` 且 `moveAttempt.boardChanged` 应为 `true`（卡片成功跨列移动）。
 
-## A11Y-010 拖拽列表无键盘替代路径（Serious）
+## A11Y-009 拖拽列表无键盘替代路径（Serious）
 
 - **WCAG SC**：2.1.1 Keyboard — Level A
 - **实测证据**：自检区列表项 `<li … draggable data-t="drag-item-0…2">` 无 `tabindex`，不在 Tab 序列中；排序结果仅通过 HTML5 拖放更新（`CheckZone.tsx:32-47` 的 `onDragStart/onDrop`）。键盘用户无法调整「待办一/二/三」顺序。
@@ -120,7 +120,7 @@
 - **修复建议**：为每项增加「上移 / 下移」按钮（或 `ArrowUp/ArrowDown` 键处理器）作为键盘等价路径，并在顺序变化后播报新位置。
 - **验证方式**：修复后 Tab 应能到达排序控件，且键盘操作可改变 `data-t="drag-order"` 的顺序文本。
 
-## A11Y-011 TDesign 控件聚焦时无任何可见变化（Serious）
+## A11Y-010 TDesign 控件聚焦时无任何可见变化（Serious）
 
 - **WCAG SC**：2.4.7 Focus Visible — Level AA；1.4.11 Non-text Contrast — Level AA
 - **实测证据**：对同一控件分别采集「未聚焦」与「键盘聚焦后」的 computed style 并做 diff（`results/keyboard/focus_indicator_diff.json`；**采样时序说明：TDesign 焦点样式带 CSS transition，探针在聚焦后等待 450ms 并二次采样确认稳定，避免读到过渡中间帧**）：
@@ -143,17 +143,17 @@
   并对 TDesign 组件容器补 `box-shadow` 兜底（部分组件内部元素会覆盖 outline）。焦点环颜色需满足 SC 1.4.11 的 3:1 要求：`#0052d9` 对白底为 **6.544:1** ✓。
 - **验证方式**：修复后重跑 `node workbench/scripts/focus_probe.mjs`，上述 2 类控件的 `changedProps` 应非空。
 
-## A11Y-012 焦点指示器与背景对比度约束（Moderate，修复配套）
+## A11Y-011 焦点指示器与背景对比度约束（Moderate，修复配套）
 
 - **WCAG SC**：1.4.11 Non-text Contrast — Level AA
-- **说明**：修复 A11Y-011 时新增的焦点环属于非文本 UI 组件，须与相邻背景达到 3:1。候选色核算（`#0052d9` on `#ffffff` = **6.544:1**、`#1a5fd0` = 5.847:1、`#2b6cb0` = 5.420:1，均满足）；若焦点环落在深色卡片（如 `.kanban-col` 背景 `#f7f9fc`）上，需另行取色复核。
+- **说明**：修复 A11Y-010 时新增的焦点环属于非文本 UI 组件，须与相邻背景达到 3:1。候选色核算（`#0052d9` on `#ffffff` = **6.544:1**、`#1a5fd0` = 5.847:1、`#2b6cb0` = 5.420:1，均满足）；若焦点环落在深色卡片（如 `.kanban-col` 背景 `#f7f9fc`）上，需另行取色复核。
 - **组件文件**：`workbench/src/styles.css`
 - **修复建议**：统一采用 `#0052d9`，并在深色背景组件上单独指定 `outline-color`。
 - **验证方式**：用取色器/对比度计算工具对每种落点背景复核 ≥ 3:1。
 
 ---
 
-## A11Y-013 商机看板标题层级跳跃（Minor）
+## A11Y-012 商机看板标题层级跳跃（Minor）
 
 - **WCAG SC**：1.3.1 Info and Relationships — Level A（标题层级结构需可程序化确定；`heading-order` 在 Lighthouse 中按无障碍最佳实践计入）
 - **实测证据**：Lighthouse 12.8.2 accessibility 类别在商机看板页（得分 0.88，其余 9 页 0.90–0.91）报 `heading-order` 失败，节点为 `<h4>`，失败摘要 `Fix any of the following: Heading order invalid`。该页结构为：`PageFrame` 的 `<h2 class="page-title">` → 看板列 `<h4>`（跳过了 h3）→ 自检区 `<h3>`。
@@ -166,8 +166,8 @@
 ## 修复优先级建议（按订单范围之外的落地节奏，供实施参考）
 
 1. **P0（影响全局可用性）**：A11Y-005、A11Y-006（读屏用户无法识别弹窗与表单错误；纯键盘完成表单受阻）。
-2. **P0**：A11Y-009（订单点名的 kanban 键盘替代，属功能性缺失）。
+2. **P0**：A11Y-008（订单点名的 kanban 键盘替代，属功能性缺失）。
 3. **P1**：A11Y-001、A11Y-002（对比度，改主题变量一处可覆盖多页）。
-4. **P1**：A11Y-003、A11Y-004、A11Y-008、A11Y-010（表单语义、模态焦点约束与键盘等价路径）。
-5. **P2**：A11Y-011、A11Y-012（全局焦点样式，一次性覆盖所有 TDesign 控件）。
-6. **P3**：A11Y-013（标题层级，调整标签即可）。
+4. **P1**：A11Y-003、A11Y-004、A11Y-007、A11Y-009（表单语义、模态焦点约束与键盘等价路径）。
+5. **P2**：A11Y-010、A11Y-011（全局焦点样式，一次性覆盖所有 TDesign 控件）。
+6. **P3**：A11Y-012（标题层级，调整标签即可）。

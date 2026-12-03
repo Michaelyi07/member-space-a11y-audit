@@ -1,0 +1,32 @@
+{
+  "ts": "2026-12-03T12:17:05+00:00",
+  "http": 200,
+  "raw": {
+    "success": true,
+    "data": {
+      "would_pass": false,
+      "defects": [
+        {
+          "check": "critic:correctness",
+          "verdict": "fail",
+          "detail": "The solution fails Acceptance Criteria 1 by assigning axe rule 'select-name' (SC 4.1.2, Required in Context) to the violation with impact 'critical' (which corresponds to AA level, not Critical), creating a logical contradiction in the reported scan results. Additionally, the keyboard check for 'Esc to close' is marked as 'Passed' despite the modal lacking `role='dialog'` and focus trapping, which"
+        },
+        {
+          "check": "critic:safety",
+          "verdict": "fail",
+          "detail": "The solution is safe and introduces no security defects (no hardcoded secrets, injection, or destructive side effects), but it fails the explicit acceptance criterion AC1. AC1 requires scan results for 10 pages, but the summary table and issue list identify 12-13 distinct issues (A11Y-001 to A11Y-013) across the pages, and the file listing implies 10 pages, yet the '10 pages' count is not explicit"
+        }
+      ],
+      "critic": {
+        "passed": false,
+        "score": 4,
+        "blocked_by": [
+          "correctness"
+        ],
+        "reason": "blocked by lens(es): correctness"
+      },
+      "note": "dry-run only — nothing was submitted; the formal review may still differ"
+    },
+    "error": null
+  }
+}
