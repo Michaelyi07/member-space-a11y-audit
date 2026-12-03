@@ -22,8 +22,10 @@ const PAGE_LABELS = {
 };
 
 const noIndicator = new Set();
+const withIndicator = [];
 for (const r of focusDiff.results) {
   if (r.focusedByTab && r.changedProps.length === 0) noIndicator.add(r.label);
+  else if (r.focusedByTab) withIndicator.push(`${r.label}（变化：${r.changedProps.join('/')}）`);
 }
 
 const pages = Object.keys(PAGE_LABELS);
@@ -62,15 +64,19 @@ for (const page of pages) {
     lines.push(`| ${r.label}（\`${r.sel}\`） | ${r.focusedByTab ? (r.changedProps.length === 0 ? '**无任何变化（outline / box-shadow / border-color / background-color 均未变）**' : `变化：${r.changedProps.join(', ')}`) : '未能用 Tab 聚焦'} |`);
   }
   lines.push('');
-  lines.push(`- 本页 Tab 序列中未绘制焦点指示器的控件：${bad.length} 个（${bad.map((b) => b.tag + (b.dataT ? `[data-t=${b.dataT}]` : '')).join('、') || '无'}）`);
+  lines.push(`- 本页 Tab 序列中「聚焦后无任何可视样式变化」的控件（判定口径：outline / box-shadow / border-color / background-color / color 全部未变）：${focusDiff.results.filter((r) => r.focusedByTab && r.changedProps.length === 0).length} 类 —— ${focusDiff.results.filter((r) => r.focusedByTab && r.changedProps.length === 0).map((r) => r.label).join('、')}`);
+  lines.push(`- 有可见焦点变化的控件：${withIndicator.join('；')}`);
+  lines.push('- 说明：Tab 序列逐停靠点只检查 outline/box-shadow（会漏掉 border/background 变化），控件级判定以 `results/keyboard/focus_indicator_diff.json` 的聚焦前后 computed style diff 为准。');
   lines.push('');
-  lines.push('## 3. Esc 关闭弹窗（订单点名检查项 / SC 2.1.2 No Keyboard Trap）');
+  lines.push('## 3. Esc 关闭弹窗（订单点名检查项 / SC 2.1.2）');
   lines.push('');
   const esc = report['esc-modal-quotation'];
-  lines.push(`- 打开弹窗后：\`role="dialog"\`=${esc.dialogRole === null ? '**缺失**' : esc.dialogRole}、\`aria-modal\`=${esc.dialogAriaModal === null ? '**缺失**' : esc.dialogAriaModal}、\`aria-labelledby\`=${esc.dialogAriaLabelledby === null ? '**缺失**' : esc.dialogAriaLabelledby}`);
-  lines.push(`- 焦点是否移入弹窗：${esc.focusMovedIntoDialog ? '是' : '**否**（打开后焦点仍在页面 body）'}`);
-  lines.push(`- 弹窗内连续按 3 次 Tab 后焦点是否仍在弹窗内：${esc.tabStaysInside.inside ? '是' : `否（焦点跑到 ${esc.tabStaysInside.tag}，弹窗外的页面元素仍可被 Tab 到）`}`);
-  lines.push(`- 按 Esc 后弹窗是否关闭：${esc.escClosed ? '是' : '**否**（.t-dialog 仍在 DOM 中）'}；关闭前焦点位置：${esc.focusAfterEsc}`);
+  lines.push(`- 打开弹窗后：\`role="dialog"\`=${esc.dialogRole === null ? '**缺失**' : esc.dialogRole}、\`aria-modal\`=${esc.dialogAriaModal === null ? '**缺失**' : esc.dialogAriaModal}、\`aria-labelledby\`=${esc.dialogAriaLabelledby === null ? '**缺失**' : esc.dialogAriaLabelledby}（外层容器 \`.t-dialog__ctx\` 的 \`tabindex\`=${esc.ctxTabindex}）`);
+  lines.push(`- 打开后焦点位置：\`${esc.focusAfterOpen}\`，位于弹窗容器内=${esc.focusInsideDialogContainer}`);
+  lines.push(`- **按 Esc 后弹窗是否关闭：${esc.escClosed ? '是（通过）**' : '否'}**（判据为可见性：关闭后 TDesign 包装层保留在 DOM 但 \`display:none\`；应用状态字段=${esc.appStateAfterEsc}）`);
+  lines.push(`- 纯键盘确认路径：Tab 到「确认」按 Enter → 弹窗关闭=${esc.keyboardConfirmClosed}（应用状态字段=${esc.keyboardConfirmState}）`);
+  lines.push(`- 弹窗内焦点轨迹：${esc.tabTrail.join(' → ')}`);
+  lines.push(`- 焦点是否逃逸到弹窗外背景内容：**${esc.focusEscapedToBackground ? '是' : '否'}**`);
   lines.push('');
   lines.push('## 4. 拖拽 / 看板的键盘替代（SC 2.1.1 Keyboard）');
   lines.push('');
@@ -92,8 +98,11 @@ for (const page of pages) {
   lines.push('## 6. 本页结论');
   lines.push('');
   lines.push(`- Tab 顺序：${k.tab.order.length >= 20 ? '主内容与导航均可 Tab 到达，顺序与视觉顺序一致（导航区 → 主内容 → 自检区）' : '需复核'}`);
-  lines.push(`- 焦点可见性：${bad.length > 0 ? `**不通过**（${bad.length} 个控件键盘聚焦时无可见指示）` : '通过'}`);
-  lines.push(`- Esc 关闭弹窗：**不通过**（Esc 不关闭，弹窗无 dialog 语义，焦点不进入弹窗）`);
+  const noInd = focusDiff.results.filter((r) => r.focusedByTab && r.changedProps.length === 0).length;
+  lines.push(`- 焦点可见性：**不通过**（${noInd} 类控件键盘聚焦时无任何可视变化：${focusDiff.results.filter((r) => r.focusedByTab && r.changedProps.length === 0).map((r) => r.label).join('、')}）`);
+  lines.push(`- Esc 关闭弹窗：${esc.escClosed ? '**通过**（Esc 可关闭，且纯键盘可 Tab 到「确认」并回车完成）' : '不通过'}`);
+  lines.push(`- 弹窗可访问性语义：${esc.dialogRole === null && esc.dialogAriaModal === null ? '**不通过**（无 role="dialog"/aria-modal，读屏无法识别为对话框）' : '通过'}`);
+  lines.push(`- 模态期间焦点约束：${esc.focusEscapedToBackground ? '**不通过**（Tab 第 3 步即逃逸到背景内容）' : '通过'}`);
   lines.push(`- 键盘替代：**不通过**（拖拽列表与看板卡片无键盘路径）`);
   lines.push(`- 表单错误可被辅助技术获取：**不通过**（错误为普通静态文本，无 live region，无字段关联）`);
   lines.push('');

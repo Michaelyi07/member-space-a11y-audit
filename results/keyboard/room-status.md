@@ -1,7 +1,7 @@
 # 键盘走查记录 · 房态（room-status）
 
 - 页面路由：`https://michaelyi07.github.io/member-space-a11y-audit/#/room-status`
-- 走查时间：2026-12-03T11:16:13.675Z
+- 走查时间：2026-12-03T11:34:25.178Z
 - 走查工具：playwright-core channel=chrome（脚本 `workbench/scripts/keyboard.mjs`，全程仅键盘事件，鼠标不参与）
 - 自动化扫描结果（同页 axe JSON）：2 条 violation（color-contrast（serious，wcag2aa/wcag143）；select-name（critical，wcag2a/wcag412）），0 条 incomplete
 
@@ -46,14 +46,18 @@
 | native-button（`[data-t="form-submit"]`） | 变化：outlineStyle, outlineWidth, outlineColor |
 | nav-link（`[data-t="nav-item"]`） | 变化：outlineStyle, outlineWidth, outlineColor |
 
-- 本页 Tab 序列中未绘制焦点指示器的控件：4 个（input、button[data-t=modal-open]、button、button[data-t=download-btn]）
+- 本页 Tab 序列中「聚焦后无任何可视样式变化」的控件（判定口径：outline / box-shadow / border-color / background-color / color 全部未变）：3 类 —— plain-button-tdesign、upload-button、datepicker-input
+- 有可见焦点变化的控件：download-outline-button（变化：outlineColor/borderColor/backgroundColor/color）；native-button（变化：outlineStyle/outlineWidth/outlineColor）；nav-link（变化：outlineStyle/outlineWidth/outlineColor）
+- 说明：Tab 序列逐停靠点只检查 outline/box-shadow（会漏掉 border/background 变化），控件级判定以 `results/keyboard/focus_indicator_diff.json` 的聚焦前后 computed style diff 为准。
 
-## 3. Esc 关闭弹窗（订单点名检查项 / SC 2.1.2 No Keyboard Trap）
+## 3. Esc 关闭弹窗（订单点名检查项 / SC 2.1.2）
 
-- 打开弹窗后：`role="dialog"`=**缺失**、`aria-modal`=**缺失**、`aria-labelledby`=**缺失**
-- 焦点是否移入弹窗：**否**（打开后焦点仍在页面 body）
-- 弹窗内连续按 3 次 Tab 后焦点是否仍在弹窗内：否（焦点跑到 BODY，弹窗外的页面元素仍可被 Tab 到）
-- 按 Esc 后弹窗是否关闭：**否**（.t-dialog 仍在 DOM 中）；关闭前焦点位置：BODY
+- 打开弹窗后：`role="dialog"`=**缺失**、`aria-modal`=**缺失**、`aria-labelledby`=**缺失**（外层容器 `.t-dialog__ctx` 的 `tabindex`=0）
+- 打开后焦点位置：`DIV.t-dialog__ctx`，位于弹窗容器内=true
+- **按 Esc 后弹窗是否关闭：是（通过）****（判据为可见性：关闭后 TDesign 包装层保留在 DOM 但 `display:none`；应用状态字段=（弹窗未确认））
+- 纯键盘确认路径：Tab 到「确认」按 Enter → 弹窗关闭=true（应用状态字段=弹窗确认成功）
+- 弹窗内焦点轨迹：BUTTON:取消(inDlg) → BUTTON:确认(inDlg) → BODY:会员空间工作台（示例(OUTSIDE)
+- 焦点是否逃逸到弹窗外背景内容：**是**
 
 ## 4. 拖拽 / 看板的键盘替代（SC 2.1.1 Keyboard）
 
@@ -69,7 +73,9 @@
 ## 6. 本页结论
 
 - Tab 顺序：主内容与导航均可 Tab 到达，顺序与视觉顺序一致（导航区 → 主内容 → 自检区）
-- 焦点可见性：**不通过**（4 个控件键盘聚焦时无可见指示）
-- Esc 关闭弹窗：**不通过**（Esc 不关闭，弹窗无 dialog 语义，焦点不进入弹窗）
+- 焦点可见性：**不通过**（3 类控件键盘聚焦时无任何可视变化：plain-button-tdesign、upload-button、datepicker-input）
+- Esc 关闭弹窗：**通过**（Esc 可关闭，且纯键盘可 Tab 到「确认」并回车完成）
+- 弹窗可访问性语义：**不通过**（无 role="dialog"/aria-modal，读屏无法识别为对话框）
+- 模态期间焦点约束：**不通过**（Tab 第 3 步即逃逸到背景内容）
 - 键盘替代：**不通过**（拖拽列表与看板卡片无键盘路径）
 - 表单错误可被辅助技术获取：**不通过**（错误为普通静态文本，无 live region，无字段关联）

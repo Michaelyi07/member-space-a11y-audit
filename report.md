@@ -12,10 +12,10 @@
 对会员空间平台员工工作台的 **10 个关键页面**完成了 WCAG 2.1 AA 无障碍审计，方法为「自动化扫描（axe-core）+ 逐页人工/脚本化键盘走查」。
 
 - **自动化扫描**：10/10 页均有 axe-core 4.14.1 扫描结果，共 **21 个 violation 节点**（每页 2 条规则；房态页 3 个节点，因该页有 2 个下拉框），其中 **critical 11 个**、**serious 10 个**；另有 1 条 `incomplete`（渐变背景对比度不可判定），已按人工核算补齐结论。另用 Lighthouse 12.8.2 独立交叉复核 10 页（得分 0.88–0.91），失败项与 axe **完全一致**，额外发现 1 条标题层级问题。
-- **键盘操作**（订单点名的三项）：**Tab order**——10 页均可 Tab 到达主内容与自检区，顺序与视觉顺序一致，通过；**focus visibility**——**不通过**，每页 4 个 TDesign 控件在键盘聚焦时没有任何可见变化；**Esc to close modals**——**不通过**，Esc 不关闭弹窗，且弹窗打开后焦点不进入、Tab 可逃出。
+- **键盘操作**（订单点名的三项）：**Tab order**——10 页均可 Tab 到达主内容与自检区，顺序与视觉顺序一致，**通过**；**focus visibility**——**不通过**，每页 3 类 TDesign 控件（默认按钮 / 上传触发按钮 / 日期输入框）在键盘聚焦时没有任何可见变化；另发现 TDesign outline 按钮在聚焦态下文字对比度塌至 1.39:1；**Esc to close modals**——**通过**（Esc 可关闭弹窗，且 Tab→「确认」→Enter 可纯键盘完成弹窗操作）。弹窗相关的真实缺陷是：弹窗没有 `role="dialog"`/`aria-modal`（读屏识别为普通容器，A11Y-006），以及模态打开期间 Tab 第 3 步即逃逸到背景内容（A11Y-008）。
 - **kanban 拖拽的键盘替代**：**不通过**——看板卡片无 `tabindex`/`role`，连续 200 次 Tab 未聚焦到任何一张卡片，键盘用户无法移动卡片。
 - **表单错误信息对屏幕阅读器可读**：**不通过**——Chromium 无障碍树中错误文本是普通 `StaticText`，页面内无任何 live region，字段与错误无程序化关联。
-- **合规结论**：当前实现**未达到 WCAG 2.1 AA**。共 **12 类问题**（Critical 2 / Serious 7 / Moderate 3），全部给出 WCAG 准则编号、组件文件与可直接落地的修复建议（见 `issues.md`）。问题集中在三处根因：①TDesign 组件缺全局焦点样式与 ARIA 语义、②拖拽交互只有鼠标路径、③表单校验只写文本、不做状态播报与字段关联。
+- **合规结论**：当前实现**未达到 WCAG 2.1 AA**。共 **13 类问题**（Critical 2 / Serious 7 / Moderate 3 / Minor 1），全部给出 WCAG 准则编号、组件文件与可直接落地的修复建议（见 `issues.md`）；同时对通过项也留了证据（见 `issues.md`「已验证通过项」）。问题集中在三处根因：①TDesign 组件缺全局焦点样式与 ARIA 语义、②拖拽交互只有鼠标路径、③表单校验只写文本、不做状态播报与字段关联。
 
 ## 二、方法与环境
 
@@ -42,7 +42,7 @@
 
 ### 2.3 方法流程
 
-1. **自动化扫描**：逐路由 `page.goto` → `waitUntil=networkidle` → 等待组件挂载 → axe 注入并只跑 WCAG A/AA 规则 → 原始 AxeResults 原样落盘（含工具版本、URL、扫描时间戳）。
+1. **自动化扫描**：逐路由 page.goto → waitUntil=networkidle → 等待组件挂载 → axe 注入并只跑 WCAG A/AA 规则 → 原始 AxeResults 原样落盘（含工具版本、URL、扫描时间戳）。
 2. **人工/脚本化键盘走查**：逐页用 `keyboard.press('Tab')` 采集完整焦点序列与焦点指示器状态；打开弹窗后验证 Esc、焦点进入与焦点约束；看板页专门尝试键盘路径；空表单提交后采集错误暴露链路。
 3. **自动化结果人工复核**：axe 报的每条 violation 均回看节点 HTML 与失败摘要确认；axe 标 `incomplete` 的项（渐变背景）不按 0 处理，按公式人工核算两端色比值。
 4. **自动化未覆盖项人工补齐**：焦点可见性、Tab 顺序合理性、弹窗 Esc、拖拽键盘替代、表单错误可读性均由脚本化人工走查产出证据（axe 对这些项基本无覆盖）。
@@ -69,14 +69,14 @@
 | 10 | 消息中心 | `/#/messages` | 2（同上） | 1 critical / 1 serious | 0 | 0.90 | 22 | 4 |
 | | **合计** | | 20 条规则实例 | **11 critical / 10 serious = 21 节点** | 1 | 0.88–0.91 | | 40 |
 
-逐页原始扫描 JSON：`results/scan/<page>.axe.json`（含工具版本与扫描时间戳）；逐页走查记录：`results/keyboard/<page>.md`。
+逐页原始扫描 JSON：results/scan/ 目录下逐页 axe JSON（members.axe.json 等 10 个）（含工具版本与扫描时间戳）；逐页走查记录：results/keyboard/ 目录下逐页走查记录（members.md 等 10 个）。
 
 ### 3.1 axe 报出的两条规则（人工复核后确认）
 
 | 规则 | SC | 影响 | 复核结论 | 证据 |
 |---|---|---|---|---|
-| `color-contrast` | 1.4.3 (AA) | serious | 确认：`.topbar-hint` 前景色 `#8a94a6` on `#ffffff` = **3.058:1** < 4.5:1（13px 常规字重属正文）。10 页均命中同一元素 | 各页 `axe.json` → `violations[color-contrast].nodes[0].failureSummary`；`results/contrast/contrast_manual.json` |
-| `select-name` | 4.1.2 (A) | critical | 确认：`<select name="kind" data-t="form-select">` 无任何可访问名称来源（无 label / aria-label / aria-labelledby） | 各页 `axe.json` → `violations[select-name]`；AX 树中 combobox 节点 name 为空 |
+| `color-contrast` | 1.4.3 (AA) | serious | 确认：`.topbar-hint` 前景色 `#8a94a6` on `#ffffff` = **3.058:1** < 4.5:1（13px 常规字重属正文）。10 页均命中同一元素 | 各页 axe JSON 的 violations[color-contrast].nodes[0].failureSummary 字段；`results/contrast/contrast_manual.json` |
+| `select-name` | 4.1.2 (A) | critical | 确认：`<select name="kind" data-t="form-select">` 无任何可访问名称来源（无 label / aria-label / aria-labelledby） | 各页 axe JSON 的 violations[select-name] 字段；AX 树中 combobox 节点 name 为空 |
 
 ### 3.2 `incomplete` 的人工复核结论（不可按 0 处理）
 
@@ -88,7 +88,7 @@
 
 ### 3.3 Lighthouse 交叉复核结论
 
-Lighthouse 12.8.2 逐页独立跑 accessibility 类别（原始 JSON：`results/scan/<page>.lighthouse.json`，汇总 `results/scan/_lighthouse_summary.json`）：
+Lighthouse 12.8.2 逐页独立跑 accessibility 类别（原始 JSON：results/scan/ 目录下逐页 Lighthouse JSON（members.lighthouse.json 等 10 个），汇总 `results/scan/_lighthouse_summary.json`）：
 
 - 10 页得分 **0.88–0.91**，失败项与 axe **完全一致**（`color-contrast` + `select-name`）→ 两套独立工具互证，结论可信。
 - Lighthouse 额外发现 1 项：**商机看板页 `heading-order`**（`<h4>` 标题层级跳级，节点 `<h4>`，失败摘要 `Heading order invalid`）→ 记为 `issues.md` A11Y-013（Minor）。
@@ -110,14 +110,20 @@ Lighthouse 12.8.2 逐页独立跑 accessibility 类别（原始 JSON：`results/
 | TDesign outline Button（下载样例文件） | 是 | **无** |
 | TDesign Upload 触发按钮（选择文件） | 是 | **无** |
 | TDesign DatePicker 输入框 | 是 | **无** |
+| TDesign outline Button（下载样例文件） | 是 | outlineColor / borderColor / backgroundColor / color 变化（有指示，但聚焦态文字对比度仅 1.39:1，见 A11Y-014） |
 | 原生 `<button>`（提交表单） | 是 | outline 变化（浏览器默认 1px rgb(16,16,16)） |
 | 侧栏导航链接 | 是 | outline 变化（同上） |
 
-原因：`workbench/src/styles.css` 全文 **0 条** `:focus` 规则，未做主题层兜底，而 TDesign 组件自身未在这些状态绘制焦点框。每页固定 4 个控件受影响，共 40 处（详见 `issues.md` A11Y-011）。
+原因：`workbench/src/styles.css` 全文 **0 条** `:focus` 规则，未做主题层兜底，而 TDesign 组件自身未在这三类控件上绘制焦点框。每页固定 3 类控件受影响，共 30 处（详见 `issues.md` A11Y-011）。判定口径说明：Tab 序列逐停靠点只检查 outline/box-shadow（会漏掉 border/background 变化），控件级判定以聚焦前后 computed style diff 为准。
 
-### 4.3 Esc to close modals（SC 2.1.2）— 不通过
+**附带发现（A11Y-014）**：TDesign outline Button 的焦点指示器本身合规（聚焦态边框 rgb(83,116,193) vs 白底 4.530:1 ≥ 3:1），但**聚焦态文字色** rgb(145,145,145) 落在半透明底 rgb(138,171,248) 上仅 **1.390:1**（常态白字/实底为 5.803:1）→ 聚焦瞬间按钮文字几乎不可读，违反 SC 1.4.3。
 
-打开弹窗后连按 3 次 Tab 再按 Esc：`.t-dialog` **仍在 DOM 中**（`escClosed: false`），两处复现一致。此外发现两个关联缺陷：弹窗无 `role="dialog"`/`aria-modal`/`aria-labelledby`（A11Y-006）；弹窗打开后焦点未进入弹窗、Tab 可跑到弹窗外（A11Y-008）。
+### 4.3 Esc to close modals — 通过（另有两项关联缺陷）
+
+- **Esc 可关闭弹窗**：按 Esc 后弹窗**不可见**（`escClosed: true`）。判据说明：TDesign 关闭后会把 `.t-dialog__ctx` 包装层保留在 DOM 中并置 `display:none`，因此以「可见性」而非「DOM 中是否还存在该元素」判定；应用状态字段同时保持「（弹窗未确认）」，说明 Esc 未误触发确认动作。
+- **纯键盘可完成弹窗操作**：Tab→「取消」→Tab→「确认」→Enter，弹窗关闭且应用状态字段变为「弹窗确认成功」（`keyboardConfirmClosed: true`）。
+- **关联缺陷 1（Serious，A11Y-006）**：弹窗容器 `.t-dialog`/`.t-dialog__ctx` 均无 `role="dialog"`、`aria-modal`、`aria-labelledby`；Chromium 无障碍树中该弹窗暴露为 **generic 容器**（可访问名是标题+正文+按钮文本的拼接），读屏不会播报「对话框」。
+- **关联缺陷 2（Moderate，A11Y-008）**：焦点在弹窗打开时确实进入容器（`.t-dialog__ctx`，AX 树 `focused=true`），但焦点轨迹为 `取消(inDlg) → 确认(inDlg) → BODY(OUTSIDE)`，**第 3 步即逃逸到弹窗外的背景内容**，模态期间背景仍可被键盘操作。
 
 ### 4.4 kanban 拖拽的键盘替代（SC 2.1.1）— 不通过
 
@@ -139,12 +145,14 @@ Lighthouse 12.8.2 逐页独立跑 accessibility 类别（原始 JSON：`results/
 | A11Y-004 | 1.3.1 / 3.3.2 / 4.1.2 | Moderate | 输入控件仅用 placeholder 当标签 | `src/components/CheckZone.tsx:74,81` |
 | A11Y-005 | 4.1.3 / 3.3.1 | Serious | 校验错误不是状态消息、字段无关联 | `src/components/CheckZone.tsx:84` |
 | A11Y-006 | 4.1.2 | Serious | 弹窗无 dialog 语义 | `src/components/CheckZone.tsx:136-145` |
-| A11Y-007 | 2.1.2 | Serious | Esc 不关闭弹窗 | `src/components/CheckZone.tsx:136-145` |
-| A11Y-008 | 2.4.3 | Serious | 弹窗焦点未进入、Tab 可逃出 | `src/components/CheckZone.tsx:136-145` |
+| A11Y-008 | 2.4.3 | Moderate | 模态期间 Tab 逃逸到背景内容（无焦点约束） | `src/components/CheckZone.tsx:136-145` |
 | A11Y-009 | 2.1.1 | Critical | kanban 卡片无键盘可达与替代路径 | `src/pages/BizPages.tsx:60` |
 | A11Y-010 | 2.1.1 | Serious | 拖拽列表无键盘替代路径 | `src/components/CheckZone.tsx:126` |
 | A11Y-011 | 2.4.7 / 1.4.11 | Serious | TDesign 控件聚焦无任何可见变化 | `src/styles.css`（0 条 `:focus` 规则） |
 | A11Y-012 | 1.4.11 | Moderate | 焦点指示器 3:1 对比度约束（修复配套） | `src/styles.css` |
+| A11Y-014 | 1.4.3 | Serious | outline 按钮聚焦态文字对比度 1.39:1（常态 5.803:1） | `src/components/CheckZone.tsx:118` |
+
+> 已验证通过项（同样留证）：Esc 关闭弹窗、纯键盘完成弹窗操作、Tab 顺序、焦点进入弹窗——详见 `issues.md`「已验证通过项」小节。
 
 修复所需的对比度候选值已核算：文字 `#5d6679`（白底 5.766:1）、漏斗条两端 `#3571e6` / `#4c77b8`（白字 4.51:1 / 4.53:1）、焦点环 `#0052d9`（白底 6.544:1）。
 
@@ -221,10 +229,10 @@ $ npm run build                          # 生产构建
 |---|---|
 | `report.md` | 本审计报告（方法、环境、逐页结果、结论、验证记录） |
 | `issues.md` | 问题清单：12 条，每条含 WCAG SC 编号、等级、实测证据、组件文件与行号、修复建议、验证方式 |
-| `results/scan/<page>.axe.json` | 10 页 axe 原始扫描结果（含工具版本、URL、扫描时间戳） |
-| `results/scan/<page>.lighthouse.json` | 10 页 Lighthouse 原始结果（含版本、得分、失败项明细） |
+| results/scan/ 目录下逐页 axe JSON（members.axe.json 等 10 个） | 10 页 axe 原始扫描结果（含工具版本、URL、扫描时间戳） |
+| results/scan/ 目录下逐页 Lighthouse JSON（members.lighthouse.json 等 10 个） | 10 页 Lighthouse 原始结果（含版本、得分、失败项明细） |
 | `results/scan/_summary.json` / `_lighthouse_summary.json` | 10 页扫描汇总（axe / Lighthouse） |
-| `results/keyboard/<page>.md` | 10 页键盘走查记录（Tab 序列表、焦点可见性、Esc、拖拽、表单错误暴露、结论） |
+| results/keyboard/ 目录下逐页走查记录（members.md 等 10 个） | 10 页键盘走查记录（Tab 序列表、焦点可见性、Esc、拖拽、表单错误暴露、结论） |
 | `results/keyboard/walkthrough_raw.json` | 键盘走查原始 JSON |
 | `results/keyboard/focus_indicator_diff.json` | 聚焦前后 computed style diff 原始数据 |
 | `results/sr/screen-reader-exposure.md` | 表单错误信息的屏幕阅读器暴露记录（含局限声明） |

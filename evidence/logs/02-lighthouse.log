@@ -1,5 +1,5 @@
 ### command: node workbench/scripts/lighthouse.mjs
-### started_at: 2026-12-03T11:11:15Z
+### started_at: 2026-12-03T11:37:58Z
 members: score=0.91 failed=[color-contrast,select-name]
 member-360: score=0.9 failed=[color-contrast,select-name]
 sop-exec: score=0.9 failed=[color-contrast,select-name]
@@ -8,8 +8,3 @@ bd-funnel: score=0.9 failed=[color-contrast,select-name]
 quotation: score=0.91 failed=[color-contrast,select-name]
 room-status: score=0.9 failed=[color-contrast,select-name]
 dashboard: score=0.9 failed=[color-contrast,select-name]
-settings: score=0.9 failed=[color-contrast,select-name]
-messages: score=0.9 failed=[color-contrast,select-name]
-DONE
-### exit_code: 0
-### finished_at: 2026-12-03T11:15:45Z

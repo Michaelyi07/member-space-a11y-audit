@@ -81,30 +81,114 @@ async function escModal(name, route) {
   await page.click('[data-t="modal-open"]');
   await page.waitForSelector('.t-dialog', { timeout: 5000 });
   await page.waitForTimeout(500);
-  const before = await page.evaluate(() => {
+  // 判据：对话框「是否可见」，不是「DOM 里还有没有 .t-dialog」
+  // （TDesign 关闭后包装层保留在 DOM 中但 display:none —— 只看 DOM 会产生假阳性）
+  const visible = () => page.evaluate(() => {
+    const wrap = document.querySelector('.t-dialog__ctx');
     const dlg = document.querySelector('.t-dialog');
+    if (!dlg) return { present: false, visible: false };
+    const cs = getComputedStyle(dlg);
+    const wcs = wrap ? getComputedStyle(wrap) : null;
+    const isVisible = dlg.getClientRects().length > 0 && cs.display !== 'none' && cs.visibility !== 'hidden'
+      && cs.opacity !== '0' && (!wcs || wcs.display !== 'none');
     return {
-      dialogCount: document.querySelectorAll('.t-dialog').length,
-      dialogRole: dlg?.getAttribute('role'),
-      dialogAriaModal: dlg?.getAttribute('aria-modal'),
-      dialogAriaLabelledby: dlg?.getAttribute('aria-labelledby'),
-      focusInDialog: !!dlg?.contains(document.activeElement),
-      focusTag: document.activeElement?.tagName,
+      present: true, visible: isVisible,
+      wrapperDisplay: wcs ? wcs.display : null,
+      appState: document.querySelector('[data-t="modal-result"]')?.textContent || null,
     };
   });
-  // Tab 3 times inside the modal, then Esc
-  for (let i = 0; i < 3; i++) await page.keyboard.press('Tab');
-  const focusAfterTabs = await page.evaluate(() => {
+  const before = await visible();
+  const beforeAttrsUnused = await page.evaluate(() => {
+    const ctx = document.querySelector('.t-dialog__ctx');
     const dlg = document.querySelector('.t-dialog');
-    return { inside: !!dlg?.contains(document.activeElement), tag: document.activeElement?.tagName, dataT: document.activeElement?.getAttribute('data-t') };
+    return {
+      dialogRole: dlg?.getAttribute('role') ?? null,
+      dialogAriaModal: dlg?.getAttribute('aria-modal') ?? null,
+      dialogAriaLabelledby: dlg?.getAttribute('aria-labelledby') ?? null,
+      ctxRole: ctx?.getAttribute('role') ?? null,
+      ctxTabindex: ctx?.getAttribute('tabindex') ?? null,
+      focusAfterOpen: (() => { const a = document.activeElement; return a ? `${a.tagName}.${String(a.className || '').split(' ')[0]}` : null; })(),
+      focusInsideDialogContainer: !!(ctx && document.activeElement && ctx.contains(document.activeElement)),
+    };
+  });
+  // Tab 遍历弹窗内焦点，记录是否逃逸到背景内容
+  const tabTrail = [];
+  let escaped = false;
+
+  // 子测试 1：键盘确认路径——Tab 到「确认」按 Enter 是否关闭
+  let keyboardConfirmClosed = null;
+  let keyboardConfirmState = null;
+  for (let i = 0; i < 6; i++) {
+    await page.keyboard.press('Tab');
+    const isConfirm = await page.evaluate(() => (document.activeElement?.className || '').includes('t-dialog__confirm'));
+    if (isConfirm) {
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(700);
+      const st = await visible();
+      keyboardConfirmClosed = st.visible === false;
+      keyboardConfirmState = st.appState;
+      break;
+    }
+  }
+
+  // 子测试 2：Esc 关闭（需在焦点位于弹窗内时按键，组件才能收到）
+  await page.click('[data-t="modal-open"]');
+  await page.waitForSelector('.t-dialog', { timeout: 5000 });
+  await page.waitForTimeout(500);
+  const attrsAtOpen = await page.evaluate(() => {
+    const ctx = document.querySelector('.t-dialog__ctx');
+    const dlg = document.querySelector('.t-dialog');
+    return {
+      dialogRole: dlg?.getAttribute('role') ?? null,
+      dialogAriaModal: dlg?.getAttribute('aria-modal') ?? null,
+      dialogAriaLabelledby: dlg?.getAttribute('aria-labelledby') ?? null,
+      ctxRole: ctx?.getAttribute('role') ?? null,
+      ctxTabindex: ctx?.getAttribute('tabindex') ?? null,
+      focusAfterOpen: (() => { const a = document.activeElement; return a ? `${a.tagName}.${String(a.className || '').split(' ')[0]}` : null; })(),
+      focusInsideDialogContainer: !!(ctx && document.activeElement && ctx.contains(document.activeElement)),
+    };
   });
   await page.keyboard.press('Escape');
-  await page.waitForTimeout(600);
-  const after = await page.evaluate(() => ({
-    dialogCount: document.querySelectorAll('.t-dialog').length,
-    focusAfterEsc: document.activeElement?.getAttribute('data-t') || document.activeElement?.tagName,
-  }));
-  return { modalOpened: before.dialogCount > 0, dialogRole: before.dialogRole, dialogAriaModal: before.dialogAriaModal, dialogAriaLabelledby: before.dialogAriaLabelledby, focusMovedIntoDialog: before.focusInDialog, focusTagAfterOpen: before.focusTag, tabStaysInside: focusAfterTabs, escClosed: after.dialogCount === 0, focusAfterEsc: after.focusAfterEsc };
+  await page.waitForTimeout(700);
+  const afterEsc = await visible();
+
+  // 子测试 3：焦点是否逃逸到弹窗外的背景内容
+  await page.click('[data-t="modal-open"]');
+  await page.waitForSelector('.t-dialog', { timeout: 5000 });
+  await page.waitForTimeout(400);
+  for (let i = 0; i < 4; i++) {
+    await page.keyboard.press('Tab');
+    const st = await page.evaluate(() => {
+      const a = document.activeElement;
+      const ctx = document.querySelector('.t-dialog__ctx');
+      return { tag: a?.tagName, txt: (a?.textContent || '').trim().slice(0, 10), inside: !!(ctx && a && ctx.contains(a)) };
+    });
+    tabTrail.push(`${st.tag}:${st.txt}${st.inside ? '(inDlg)' : '(OUTSIDE)'}`);
+    if (!st.inside) { escaped = true; break; }
+  }
+  // 收尾：确保弹窗关闭，避免影响后续步骤
+  const leftover = await visible();
+  if (leftover.visible) {
+    await page.evaluate(() => document.querySelector('.t-dialog__cancel')?.click());
+    await page.waitForTimeout(500);
+  }
+  return {
+    modalOpened: before.present && before.visible,
+    visibleAfterEsc: afterEsc.visible,
+    escClosed: afterEsc.visible === false,
+    appStateAfterEsc: afterEsc.appState,
+    keyboardConfirmClosed,
+    keyboardConfirmState,
+    dialogRole: attrsAtOpen.dialogRole,
+    dialogAriaModal: attrsAtOpen.dialogAriaModal,
+    dialogAriaLabelledby: attrsAtOpen.dialogAriaLabelledby,
+    ctxRole: attrsAtOpen.ctxRole,
+    ctxTabindex: attrsAtOpen.ctxTabindex,
+    focusAfterOpen: attrsAtOpen.focusAfterOpen,
+    focusInsideDialogContainer: attrsAtOpen.focusInsideDialogContainer,
+    tabTrail,
+    focusEscapedToBackground: escaped,
+  };
 }
 report['esc-modal-quotation'] = await escModal('quotation', '/#/quotation');
 report['esc-modal-settings'] = await escModal('settings', '/#/settings');
