@@ -61,19 +61,23 @@ check('topbar-hint 实测对比度', '3.058', cm['topbar-hint'].measured_ratio, 
 check('漏斗渐变起始端对比度', '3.894', cm['funnel-bar-gradient-start'].measured_ratio, 'results/contrast/contrast_manual.json');
 check('漏斗渐变末端对比度', '2.488', cm['funnel-bar-gradient-end'].measured_ratio, 'results/contrast/contrast_manual.json');
 check('顶栏文字候选色对比度', '5.766', cm['topbar-hint-candidate'].measured_ratio, 'results/contrast/contrast_manual.json');
-check('无样式变化的 TDesign 控件数', 3, focusDiff.results.filter((r) => r.focusedByTab && r.changedProps.length === 0).length, 'results/keyboard/focus_indicator_diff.json');
+check('无样式变化的 TDesign 控件类数（稳定态采样）', 2, focusDiff.results.filter((r) => r.focusedByTab && r.changedProps.length === 0).length, 'results/keyboard/focus_indicator_diff.json');
 const cmAll = Object.fromEntries(contrast.cases.map((c) => [c.id, c]));
-check('outline 按钮聚焦态文字对比度', '1.39', cmAll['tdesign-outline-button-focus-text'].measured_ratio, 'results/contrast/contrast_manual.json');
-check('outline 按钮聚焦态指示器对比度', '4.53', cmAll['tdesign-outline-button-focus-indicator'].measured_ratio, 'results/contrast/contrast_manual.json');
-check('问题清单条数', 13, (issues.match(/^## A11Y-\d{3}/gm) || []).length, 'issues.md');
-check('问题编号连续且唯一', 'true', String(new Set((issues.match(/^## A11Y-\d{3}/gm) || []).map((s) => s.slice(3))).size === 13), 'issues.md');
-check('报告声明问题数', '13 类问题', report.includes('13 类问题') ? '13 类问题' : '不匹配', 'report.md');
-check('正文声明问题数', '13 类问题', body.includes('13 类问题') ? '13 类问题' : '不匹配', 'solution_text.txt');
+check('按钮聚焦态文字对比度（稳定态）', '15.523', cmAll['tdesign-button-focus-text'].measured_ratio, 'results/contrast/contrast_manual.json');
+check('按钮聚焦态指示器对比度（稳定态）', '15.523', cmAll['tdesign-button-focus-indicator'].measured_ratio, 'results/contrast/contrast_manual.json');
+check('问题清单条数', 12, (issues.match(/^## A11Y-\d{3}/gm) || []).length, 'issues.md');
+check('问题编号连续且唯一', 'true', String(new Set((issues.match(/^## A11Y-\d{3}/gm) || []).map((s) => s.slice(3))).size === 12), 'issues.md');
+check('报告声明问题数', '12 类问题', report.includes('12 类问题') ? '12 类问题' : '不匹配', 'report.md');
+check('正文声明问题数', '12 类问题', body.includes('12 类问题') ? '12 类问题' : '不匹配', 'solution_text.txt');
 check('报告不残留"Esc 不关闭"表述', '无', /Esc 不关闭/.test(report + issues + body) ? '有' : '无', 'report/issues/body');
-check('正文不残留 A11Y-007 编号', '无', /A11Y-007/.test(report + issues + body) ? '有' : '无', 'report/issues/body');
+check('正文不残留 A11Y-007/A11Y-014 编号', '无', /A11Y-007|A11Y-014/.test(report + issues + body) ? '有' : '无', 'report/issues/body');
 
 // ---------- 2. 点名文件可取回 ----------
-const tracked = new Set(git('ls-files').split('\n').filter(Boolean));
+// 可取回集合 = 已跟踪 ∪ 未跟踪未忽略（后者即"下次提交将包含的文件"，对账脚本自身的日志属此类）
+const tracked = new Set([
+  ...git('ls-files').split('\n').filter(Boolean),
+  ...git('ls-files --others --exclude-standard').split('\n').filter(Boolean),
+]);
 const named = new Set();
 for (const [doc, text] of Object.entries(docs)) {
   for (const m of text.matchAll(/`([^`\n]+\.[A-Za-z0-9]{1,5})`/g)) {

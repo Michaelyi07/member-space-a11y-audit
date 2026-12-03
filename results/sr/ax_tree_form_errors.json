@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-03T11:16:53.911Z",
+  "run_at": "2026-12-03T12:08:08.652Z",
   "method": "CDP Accessibility.getFullAXTree (Chromium AX engine)",
   "caveat": "Static AX-tree analysis, not a human screen-reader session",
   "cases": [
@@ -142,7 +142,7 @@
           ]
         },
         {
-          "nodeId": "211",
+          "nodeId": "210",
           "role": "button",
           "name": "提交表单",
           "ignored": false,
@@ -153,14 +153,14 @@
           ]
         },
         {
-          "nodeId": "263",
+          "nodeId": "262",
           "role": "StaticText",
           "name": "校验失败：名称与类型必填",
           "ignored": false,
           "properties": []
         },
         {
-          "nodeId": "261",
+          "nodeId": "260",
           "role": "StaticText",
           "name": "提交表单",
           "ignored": false,
@@ -174,7 +174,7 @@
           "properties": []
         },
         {
-          "nodeId": "256",
+          "nodeId": "255",
           "role": "option",
           "name": "类型（必填）",
           "ignored": false,

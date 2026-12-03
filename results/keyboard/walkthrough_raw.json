@@ -1,6 +1,6 @@
 {
   "base": "https://michaelyi07.github.io/member-space-a11y-audit",
-  "run_at": "2026-12-03T11:34:25.178Z",
+  "run_at": "2026-12-03T12:07:48.216Z",
   "tool": "playwright-core channel=chrome",
   "report": {
     "members": {
@@ -1035,7 +1035,7 @@
             "focusVisible": ":focus-visible but no painted indicator",
             "outlineStyle": "none",
             "outlineWidth": "3px",
-            "outlineColor": "rgb(218, 218, 218)",
+            "outlineColor": "rgb(255, 255, 255)",
             "boxShadow": null,
             "key": "button选择文件"
           },
@@ -1048,7 +1048,7 @@
             "focusVisible": ":focus-visible but no painted indicator",
             "outlineStyle": "none",
             "outlineWidth": "3px",
-            "outlineColor": "rgb(164, 164, 164)",
+            "outlineColor": "rgb(255, 255, 255)",
             "boxShadow": null,
             "key": "button[data-t=download-btn]下载样例文件"
           }
@@ -1907,7 +1907,7 @@
             "focusVisible": ":focus-visible but no painted indicator",
             "outlineStyle": "none",
             "outlineWidth": "3px",
-            "outlineColor": "rgb(236, 236, 236)",
+            "outlineColor": "rgb(255, 255, 255)",
             "boxShadow": null,
             "key": "button选择文件"
           },
@@ -1920,7 +1920,7 @@
             "focusVisible": ":focus-visible but no painted indicator",
             "outlineStyle": "none",
             "outlineWidth": "3px",
-            "outlineColor": "rgb(237, 237, 237)",
+            "outlineColor": "rgb(255, 255, 255)",
             "boxShadow": null,
             "key": "button[data-t=download-btn]下载样例文件"
           }
@@ -2228,7 +2228,7 @@
             "focusVisible": ":focus-visible but no painted indicator",
             "outlineStyle": "none",
             "outlineWidth": "3px",
-            "outlineColor": "rgb(237, 237, 237)",
+            "outlineColor": "rgb(255, 255, 255)",
             "boxShadow": null,
             "key": "button[data-t=download-btn]下载样例文件"
           }
@@ -2510,7 +2510,7 @@
             "focusVisible": ":focus-visible but no painted indicator",
             "outlineStyle": "none",
             "outlineWidth": "3px",
-            "outlineColor": "rgb(72, 72, 72)",
+            "outlineColor": "rgb(255, 255, 255)",
             "boxShadow": null,
             "key": "button选择文件"
           },
@@ -2523,7 +2523,7 @@
             "focusVisible": ":focus-visible but no painted indicator",
             "outlineStyle": "none",
             "outlineWidth": "3px",
-            "outlineColor": "rgb(109, 109, 109)",
+            "outlineColor": "rgb(255, 255, 255)",
             "boxShadow": null,
             "key": "button[data-t=download-btn]下载样例文件"
           }

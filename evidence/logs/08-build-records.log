@@ -1,5 +1,5 @@
 ### command: node workbench/scripts/build_records.mjs
-### started_at: 2026-12-03T11:18:53Z
+### started_at: 2026-12-03T12:09:16Z
 wrote members.md (tab stops=31, noIndicator=4)
 wrote member-360.md (tab stops=22, noIndicator=4)
 wrote sop-exec.md (tab stops=26, noIndicator=4)
@@ -12,4 +12,4 @@ wrote settings.md (tab stops=24, noIndicator=4)
 wrote messages.md (tab stops=22, noIndicator=4)
 DONE
 ### exit_code: 0
-### finished_at: 2026-12-03T11:18:54Z
+### finished_at: 2026-12-03T12:09:17Z

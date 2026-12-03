@@ -62,38 +62,36 @@ out.push({
   note: '候选修复色（用于 .topbar-hint），与白底对比度需 ≥ 4.5:1',
 });
 
-// --- 焦点态对比度（TDesign outline Button 的键盘焦点样式实测值）---
-// 实测自 results/keyboard/focus_indicator_diff.json（download-outline-button 分支）
+// --- 焦点态对比度（TDesign outline/Upload 按钮键盘焦点样式，稳定态实测值）---
+// 实测自 results/keyboard/focus_indicator_diff.json（download-outline-button / upload-button 分支）。
+// 注意：TDesign 焦点样式带 CSS transition，采样必须等动画稳定（探针已等 450ms+二次确认）；
+// 过渡中间帧会出现灰字/半透明蓝底的中间态（曾被误判为 1.39:1 对比度违规，属采样伪影）。
 const blend = (fg, alpha, bg) => fg.map((v, i) => Math.round(v * alpha + bg[i] * (1 - alpha)));
 const white = [255, 255, 255];
-const focusBg = blend([20, 86, 240], 0.498, white); // rgba(20,86,240,0.498) over 白底
-const focusBorder = [83, 116, 193];
-const focusText = [145, 145, 145];
 const ratioRgb = (a, b) => {
-  const l1 = luminance('#' + a.map((v) => v.toString(16).padStart(2, '0')).join(''));
-  const l2 = luminance('#' + b.map((v) => v.toString(16).padStart(2, '0')).join(''));
+  const hex = (arr) => '#' + arr.map((v) => v.toString(16).padStart(2, '0')).join('');
+  const l1 = luminance(hex(a)); const l2 = luminance(hex(b));
   const [hi, lo] = l1 > l2 ? [l1, l2] : [l2, l1];
   return Number(((hi + 0.05) / (lo + 0.05)).toFixed(3));
 };
 out.push({
-  id: 'tdesign-outline-button-focus-text',
-  fg: `rgb(${focusText.join(',')})`,
-  bg: `rgb(${focusBg.join(',')})（= rgba(20,86,240,0.498) 叠白底后的实际像素）`,
+  id: 'tdesign-button-focus-text',
+  fg: 'rgb(36,36,36)（聚焦态文字，稳定态）',
+  bg: '#ffffff（按钮所在卡片背景，聚焦态背景透明）',
   target: 4.5,
-  measured_ratio: ratioRgb(focusText, focusBg),
-  verdict: ratioRgb(focusText, focusBg) >= 4.5 ? 'PASS' : 'FAIL',
-  note: 'TDesign outline Button 键盘聚焦态：文字色 rgb(145,145,145) 落在半透明蓝底上，正文对比度不足（常态白字/实底为 5.803:1）',
+  measured_ratio: ratioRgb([36, 36, 36], white),
+  verdict: ratioRgb([36, 36, 36], white) >= 4.5 ? 'PASS' : 'FAIL',
+  note: 'TDesign outline/Upload 按钮键盘聚焦态文字对比度（稳定态），常态白字/实底 5.803:1',
 });
 out.push({
-  id: 'tdesign-outline-button-focus-indicator',
-  fg: `rgb(${focusBorder.join(',')})（焦点态边框）`,
+  id: 'tdesign-button-focus-indicator',
+  fg: 'rgb(36,36,36)（聚焦态边框即指示器）',
   bg: '#ffffff（按钮所在卡片背景）',
   target: 3,
-  measured_ratio: ratioRgb(focusBorder, white),
-  verdict: ratioRgb(focusBorder, white) >= 3 ? 'PASS' : 'FAIL',
+  measured_ratio: ratioRgb([36, 36, 36], white),
+  verdict: ratioRgb([36, 36, 36], white) >= 3 ? 'PASS' : 'FAIL',
   note: '非文本焦点指示器与相邻背景对比度（SC 1.4.11 要求 ≥3:1）',
 });
-
 writeFileSync(path.join(OUT, 'contrast_manual.json'), JSON.stringify({ method: 'WCAG 2.x relative luminance, (L1+0.05)/(L2+0.05), no rounding', computed_at: new Date().toISOString(), cases: out }, null, 2));
 for (const o of out) console.log(`${o.id}: ${o.fg} on ${o.bg} = ${o.measured_ratio}:1 (need ${o.target}) -> ${o.verdict}${o.remediation_candidate?.darkened ? ' | candidate ' + o.remediation_candidate.darkened.hex + ' = ' + o.remediation_candidate.darkened.ratio + ':1' : ''}`);
 console.log('DONE');

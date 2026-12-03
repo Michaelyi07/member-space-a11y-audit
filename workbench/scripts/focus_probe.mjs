@@ -53,7 +53,16 @@ for (const [label, sel] of TARGETS) {
     }, sel);
     if (hit) { focused = true; break; }
   }
-  const after = await stylesOf(sel);
+  // TDesign 焦点样式带 CSS transition，立即采样会读到过渡中间帧（非确定性）——
+  // 等动画稳定后再读，并连读两次确认不再变化
+  await page.waitForTimeout(450);
+  let after = await stylesOf(sel);
+  await page.waitForTimeout(250);
+  const after2 = await stylesOf(sel);
+  if (JSON.stringify(after) !== JSON.stringify(after2)) {
+    await page.waitForTimeout(300);
+    after = await stylesOf(sel);
+  }
   const diff = {};
   if (after) for (const p of PROPS) if (before[p] !== after[p]) diff[p] = { before: before[p], after: after[p] };
   results.push({ label, sel, focusedByTab: focused, before, after, diff, changedProps: Object.keys(diff) });

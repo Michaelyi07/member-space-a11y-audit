@@ -1,7 +1,7 @@
 {
   "page": "sop-exec",
   "url": "https://michaelyi07.github.io/member-space-a11y-audit/#/sop-exec",
-  "scanned_at": "2026-12-03T11:11:01.895Z",
+  "scanned_at": "2026-12-03T12:04:06.126Z",
   "tool": {
     "name": "@axe-core/playwright",
     "engine": {
@@ -30,7 +30,7 @@
       "orientationAngle": 0,
       "orientationType": "landscape-primary"
     },
-    "timestamp": "2026-12-03T11:11:01.060Z",
+    "timestamp": "2026-12-03T12:04:05.611Z",
     "url": "https://michaelyi07.github.io/member-space-a11y-audit/#/sop-exec",
     "toolOptions": {
       "runOnly": {

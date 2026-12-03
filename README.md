@@ -55,8 +55,9 @@ cd workbench && npm run build     # 本次实测：✓ 3908 modules transformed�
 | `workbench/scripts/keyboard.mjs` | 键盘走查：Tab 序列与焦点指示器、弹窗 Esc、看板键盘替代、表单错误 aria 关联 | `results/keyboard/walkthrough_raw.json`、`results/keyboard/members.md` 等 10 个逐页文件 |
 | `workbench/scripts/focus_probe.mjs` | 同一控件聚焦前/后 computed style diff（判定焦点是否可见） | `results/keyboard/focus_indicator_diff.json` |
 | `workbench/scripts/ax_tree.mjs` | Chromium 无障碍树（CDP `Accessibility.getFullAXTree`）取证表单错误暴露链路 | `results/sr/ax_tree_form_errors.json` |
-| `workbench/scripts/contrast_math.mjs` | WCAG 公式人工对比度核算 + 候选修复色 | `results/contrast/contrast_manual.json` |
+| `workbench/scripts/contrast_math.mjs` | WCAG 公式人工对比度核算 + 候选修复色 + 焦点态对比度（稳定态） | `results/contrast/contrast_manual.json` |
 | `workbench/scripts/build_records.mjs` | 由原始 JSON 生成逐页走查记录（保证文档与实测一致） | `results/keyboard/members.md` 等 10 个逐页文件 |
+| `workbench/scripts/verify_claims.mjs` | 机械对账：文档中每条数字与点名文件 vs 原始数据/仓库实况（41 项检查） | `evidence/logs/09-claims-verification.log` |
 | `evidence/run_all.sh` | 一键复现全部取证并留存原始输出 | evidence/logs/ 目录（00-environment.txt 与 01–08 各命令日志） |
 
 用法（dev server 需已启动）：

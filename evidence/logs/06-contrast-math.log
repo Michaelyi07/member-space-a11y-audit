@@ -1,9 +1,11 @@
 ### command: node workbench/scripts/contrast_math.mjs
-### started_at: 2026-12-03T11:16:55Z
+### started_at: 2026-12-03T12:08:15Z
 topbar-hint: #8a94a6 on #ffffff = 3.058:1 (need 4.5) -> FAIL
 funnel-bar-gradient-start: #ffffff on #3a7bfa = 3.894:1 (need 4.5) -> FAIL | candidate #3571e6 = 4.51:1
 funnel-bar-gradient-end: #ffffff on #6aa5ff = 2.488:1 (need 4.5) -> FAIL | candidate #4c77b8 = 4.528:1
 topbar-hint-candidate: #5d6679 on #ffffff = 5.766:1 (need 4.5) -> PASS
+tdesign-button-focus-text: rgb(36,36,36)（聚焦态文字，稳定态） on #ffffff（按钮所在卡片背景，聚焦态背景透明） = 15.523:1 (need 4.5) -> PASS
+tdesign-button-focus-indicator: rgb(36,36,36)（聚焦态边框即指示器） on #ffffff（按钮所在卡片背景） = 15.523:1 (need 3) -> PASS
 DONE
 ### exit_code: 0
-### finished_at: 2026-12-03T11:16:57Z
+### finished_at: 2026-12-03T12:08:16Z

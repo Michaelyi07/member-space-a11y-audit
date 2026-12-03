@@ -1,7 +1,7 @@
 # 键盘走查记录 · 会员列表（members）
 
 - 页面路由：`https://michaelyi07.github.io/member-space-a11y-audit/#/members`
-- 走查时间：2026-12-03T11:34:25.178Z
+- 走查时间：2026-12-03T12:07:48.216Z
 - 走查工具：playwright-core channel=chrome（脚本 `workbench/scripts/keyboard.mjs`，全程仅键盘事件，鼠标不参与）
 - 自动化扫描结果（同页 axe JSON）：2 条 violation（color-contrast（serious，wcag2aa/wcag143）；select-name（critical，wcag2a/wcag412）），0 条 incomplete
 
@@ -49,13 +49,13 @@
 |---|---|
 | plain-button-tdesign（`[data-t="modal-open"]`） | **无任何变化（outline / box-shadow / border-color / background-color 均未变）** |
 | download-outline-button（`[data-t="download-btn"]`） | 变化：outlineColor, borderColor, backgroundColor, color |
-| upload-button（`.t-upload button, [class*="t-upload"] button`） | **无任何变化（outline / box-shadow / border-color / background-color 均未变）** |
+| upload-button（`.t-upload button, [class*="t-upload"] button`） | 变化：outlineColor, borderColor, backgroundColor, color |
 | datepicker-input（`[class*="t-date-picker"] input, .t-input__inner`） | **无任何变化（outline / box-shadow / border-color / background-color 均未变）** |
 | native-button（`[data-t="form-submit"]`） | 变化：outlineStyle, outlineWidth, outlineColor |
 | nav-link（`[data-t="nav-item"]`） | 变化：outlineStyle, outlineWidth, outlineColor |
 
-- 本页 Tab 序列中「聚焦后无任何可视样式变化」的控件（判定口径：outline / box-shadow / border-color / background-color / color 全部未变）：3 类 —— plain-button-tdesign、upload-button、datepicker-input
-- 有可见焦点变化的控件：download-outline-button（变化：outlineColor/borderColor/backgroundColor/color）；native-button（变化：outlineStyle/outlineWidth/outlineColor）；nav-link（变化：outlineStyle/outlineWidth/outlineColor）
+- 本页 Tab 序列中「聚焦后无任何可视样式变化」的控件（判定口径：outline / box-shadow / border-color / background-color / color 全部未变）：2 类 —— plain-button-tdesign、datepicker-input
+- 有可见焦点变化的控件：download-outline-button（变化：outlineColor/borderColor/backgroundColor/color）；upload-button（变化：outlineColor/borderColor/backgroundColor/color）；native-button（变化：outlineStyle/outlineWidth/outlineColor）；nav-link（变化：outlineStyle/outlineWidth/outlineColor）
 - 说明：Tab 序列逐停靠点只检查 outline/box-shadow（会漏掉 border/background 变化），控件级判定以 `results/keyboard/focus_indicator_diff.json` 的聚焦前后 computed style diff 为准。
 
 ## 3. Esc 关闭弹窗（订单点名检查项 / SC 2.1.2）
@@ -81,7 +81,7 @@
 ## 6. 本页结论
 
 - Tab 顺序：主内容与导航均可 Tab 到达，顺序与视觉顺序一致（导航区 → 主内容 → 自检区）
-- 焦点可见性：**不通过**（3 类控件键盘聚焦时无任何可视变化：plain-button-tdesign、upload-button、datepicker-input）
+- 焦点可见性：**不通过**（2 类控件键盘聚焦时无任何可视变化：plain-button-tdesign、datepicker-input）
 - Esc 关闭弹窗：**通过**（Esc 可关闭，且纯键盘可 Tab 到「确认」并回车完成）
 - 弹窗可访问性语义：**不通过**（无 role="dialog"/aria-modal，读屏无法识别为对话框）
 - 模态期间焦点约束：**不通过**（Tab 第 3 步即逃逸到背景内容）

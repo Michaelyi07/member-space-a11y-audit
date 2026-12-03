@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-03T11:16:31.342Z",
+  "run_at": "2026-12-03T12:07:59.977Z",
   "note": "keyboard Tab focus before/after computed-style diff",
   "results": [
     {
@@ -57,30 +57,30 @@
         "cls": "t-button t-button--theme-default t-button--variant-outline",
         "outlineStyle": "none",
         "outlineWidth": "3px",
-        "outlineColor": "rgb(145, 145, 145)",
+        "outlineColor": "rgb(36, 36, 36)",
         "boxShadow": "none",
-        "borderColor": "rgb(83, 116, 193)",
+        "borderColor": "rgb(36, 36, 36)",
         "borderWidth": "1px",
-        "backgroundColor": "rgba(20, 86, 240, 0.498)",
-        "color": "rgb(145, 145, 145)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(36, 36, 36)",
         "textDecorationLine": "none"
       },
       "diff": {
         "outlineColor": {
           "before": "rgb(255, 255, 255)",
-          "after": "rgb(145, 145, 145)"
+          "after": "rgb(36, 36, 36)"
         },
         "borderColor": {
           "before": "rgb(20, 86, 240)",
-          "after": "rgb(83, 116, 193)"
+          "after": "rgb(36, 36, 36)"
         },
         "backgroundColor": {
           "before": "rgb(20, 86, 240)",
-          "after": "rgba(20, 86, 240, 0.498)"
+          "after": "rgba(0, 0, 0, 0)"
         },
         "color": {
           "before": "rgb(255, 255, 255)",
-          "after": "rgb(145, 145, 145)"
+          "after": "rgb(36, 36, 36)"
         }
       },
       "changedProps": [
@@ -112,16 +112,38 @@
         "cls": "t-button t-button--theme-default t-button--variant-outline",
         "outlineStyle": "none",
         "outlineWidth": "3px",
-        "outlineColor": "rgb(255, 255, 255)",
+        "outlineColor": "rgb(36, 36, 36)",
         "boxShadow": "none",
-        "borderColor": "rgb(20, 86, 240)",
+        "borderColor": "rgb(36, 36, 36)",
         "borderWidth": "1px",
-        "backgroundColor": "rgb(20, 86, 240)",
-        "color": "rgb(255, 255, 255)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(36, 36, 36)",
         "textDecorationLine": "none"
       },
-      "diff": {},
-      "changedProps": []
+      "diff": {
+        "outlineColor": {
+          "before": "rgb(255, 255, 255)",
+          "after": "rgb(36, 36, 36)"
+        },
+        "borderColor": {
+          "before": "rgb(20, 86, 240)",
+          "after": "rgb(36, 36, 36)"
+        },
+        "backgroundColor": {
+          "before": "rgb(20, 86, 240)",
+          "after": "rgba(0, 0, 0, 0)"
+        },
+        "color": {
+          "before": "rgb(255, 255, 255)",
+          "after": "rgb(36, 36, 36)"
+        }
+      },
+      "changedProps": [
+        "outlineColor",
+        "borderColor",
+        "backgroundColor",
+        "color"
+      ]
     },
     {
       "label": "datepicker-input",

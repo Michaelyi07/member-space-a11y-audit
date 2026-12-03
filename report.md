@@ -12,10 +12,10 @@
 对会员空间平台员工工作台的 **10 个关键页面**完成了 WCAG 2.1 AA 无障碍审计，方法为「自动化扫描（axe-core）+ 逐页人工/脚本化键盘走查」。
 
 - **自动化扫描**：10/10 页均有 axe-core 4.14.1 扫描结果，共 **21 个 violation 节点**（每页 2 条规则；房态页 3 个节点，因该页有 2 个下拉框），其中 **critical 11 个**、**serious 10 个**；另有 1 条 `incomplete`（渐变背景对比度不可判定），已按人工核算补齐结论。另用 Lighthouse 12.8.2 独立交叉复核 10 页（得分 0.88–0.91），失败项与 axe **完全一致**，额外发现 1 条标题层级问题。
-- **键盘操作**（订单点名的三项）：**Tab order**——10 页均可 Tab 到达主内容与自检区，顺序与视觉顺序一致，**通过**；**focus visibility**——**不通过**，每页 3 类 TDesign 控件（默认按钮 / 上传触发按钮 / 日期输入框）在键盘聚焦时没有任何可见变化；另发现 TDesign outline 按钮在聚焦态下文字对比度塌至 1.39:1；**Esc to close modals**——**通过**（Esc 可关闭弹窗，且 Tab→「确认」→Enter 可纯键盘完成弹窗操作）。弹窗相关的真实缺陷是：弹窗没有 `role="dialog"`/`aria-modal`（读屏识别为普通容器，A11Y-006），以及模态打开期间 Tab 第 3 步即逃逸到背景内容（A11Y-008）。
+- **键盘操作**（订单点名的三项）：**Tab order**——10 页均可 Tab 到达主内容与自检区，顺序与视觉顺序一致，**通过**；**focus visibility**——**不通过**，每页 2 类 TDesign 控件（默认按钮 / 日期输入框）在键盘聚焦时没有任何可见变化（outline Button 与 Upload 按钮的焦点指示为深色边框+深色文字，稳定态对比度 15.523:1，达标）；**Esc to close modals**——**通过**（Esc 可关闭弹窗，且 Tab→「确认」→Enter 可纯键盘完成弹窗操作）。弹窗相关的真实缺陷是：弹窗没有 `role="dialog"`/`aria-modal`（读屏识别为普通容器，A11Y-006），以及模态打开期间 Tab 第 3 步即逃逸到背景内容（A11Y-008）。
 - **kanban 拖拽的键盘替代**：**不通过**——看板卡片无 `tabindex`/`role`，连续 200 次 Tab 未聚焦到任何一张卡片，键盘用户无法移动卡片。
 - **表单错误信息对屏幕阅读器可读**：**不通过**——Chromium 无障碍树中错误文本是普通 `StaticText`，页面内无任何 live region，字段与错误无程序化关联。
-- **合规结论**：当前实现**未达到 WCAG 2.1 AA**。共 **13 类问题**（Critical 2 / Serious 7 / Moderate 3 / Minor 1），全部给出 WCAG 准则编号、组件文件与可直接落地的修复建议（见 `issues.md`）；同时对通过项也留了证据（见 `issues.md`「已验证通过项」）。问题集中在三处根因：①TDesign 组件缺全局焦点样式与 ARIA 语义、②拖拽交互只有鼠标路径、③表单校验只写文本、不做状态播报与字段关联。
+- **合规结论**：当前实现**未达到 WCAG 2.1 AA**。共 **12 类问题**（Critical 2 / Serious 6 / Moderate 3 / Minor 1），全部给出 WCAG 准则编号、组件文件与可直接落地的修复建议（见 `issues.md`）；同时对通过项也留了证据（见 `issues.md`「已验证通过项」）。问题集中在三处根因：①TDesign 组件缺全局焦点样式与 ARIA 语义、②拖拽交互只有鼠标路径、③表单校验只写文本、不做状态播报与字段关联。
 
 ## 二、方法与环境
 
@@ -107,16 +107,13 @@ Lighthouse 12.8.2 逐页独立跑 accessibility 类别（原始 JSON：results/s
 | 控件 | Tab 可聚焦 | 聚焦后样式变化 |
 |---|---|---|
 | TDesign Button（打开弹窗） | 是 | **无** |
-| TDesign outline Button（下载样例文件） | 是 | **无** |
-| TDesign Upload 触发按钮（选择文件） | 是 | **无** |
+| TDesign outline Button（下载样例文件） | 是 | border/background 变为深色 rgb(36,36,36)、文字同色（稳定态文字与边框对比度 15.523:1，均达标） |
+| TDesign Upload 触发按钮（选择文件） | 是 | 同上 |
 | TDesign DatePicker 输入框 | 是 | **无** |
-| TDesign outline Button（下载样例文件） | 是 | outlineColor / borderColor / backgroundColor / color 变化（有指示，但聚焦态文字对比度仅 1.39:1，见 A11Y-014） |
 | 原生 `<button>`（提交表单） | 是 | outline 变化（浏览器默认 1px rgb(16,16,16)） |
 | 侧栏导航链接 | 是 | outline 变化（同上） |
 
-原因：`workbench/src/styles.css` 全文 **0 条** `:focus` 规则，未做主题层兜底，而 TDesign 组件自身未在这三类控件上绘制焦点框。每页固定 3 类控件受影响，共 30 处（详见 `issues.md` A11Y-011）。判定口径说明：Tab 序列逐停靠点只检查 outline/box-shadow（会漏掉 border/background 变化），控件级判定以聚焦前后 computed style diff 为准。
-
-**附带发现（A11Y-014）**：TDesign outline Button 的焦点指示器本身合规（聚焦态边框 rgb(83,116,193) vs 白底 4.530:1 ≥ 3:1），但**聚焦态文字色** rgb(145,145,145) 落在半透明底 rgb(138,171,248) 上仅 **1.390:1**（常态白字/实底为 5.803:1）→ 聚焦瞬间按钮文字几乎不可读，违反 SC 1.4.3。
+原因：`workbench/src/styles.css` 全文 **0 条** `:focus` 规则，未做主题层兜底，而 TDesign 组件自身未在这两类控件上绘制焦点框。每页固定 2 类控件受影响，共 20 处（详见 `issues.md` A11Y-011）。判定口径说明：Tab 序列逐停靠点只检查 outline/box-shadow（会漏掉 border/background 变化），控件级判定以聚焦前后 computed style diff 为准，且采样需等焦点样式过渡动画稳定（本审计探针在聚焦后等 450ms 并二次采样确认）。
 
 ### 4.3 Esc to close modals — 通过（另有两项关联缺陷）
 
@@ -150,7 +147,6 @@ Lighthouse 12.8.2 逐页独立跑 accessibility 类别（原始 JSON：results/s
 | A11Y-010 | 2.1.1 | Serious | 拖拽列表无键盘替代路径 | `src/components/CheckZone.tsx:126` |
 | A11Y-011 | 2.4.7 / 1.4.11 | Serious | TDesign 控件聚焦无任何可见变化 | `src/styles.css`（0 条 `:focus` 规则） |
 | A11Y-012 | 1.4.11 | Moderate | 焦点指示器 3:1 对比度约束（修复配套） | `src/styles.css` |
-| A11Y-014 | 1.4.3 | Serious | outline 按钮聚焦态文字对比度 1.39:1（常态 5.803:1） | `src/components/CheckZone.tsx:118` |
 
 > 已验证通过项（同样留证）：Esc 关闭弹窗、纯键盘完成弹窗操作、Tab 顺序、焦点进入弹窗——详见 `issues.md`「已验证通过项」小节。
 
@@ -188,8 +184,8 @@ form quotation: {"errorText":"校验失败：名称与类型必填","errorElemen
 
 $ node scripts/focus_probe.mjs           # 聚焦前后样式 diff → results/keyboard/focus_indicator_diff.json
 plain-button-tdesign: focused=true changed=[]
-download-outline-button: focused=true changed=[]
-upload-button: focused=true changed=[]
+download-outline-button: focused=true changed=[outlineColor,borderColor,backgroundColor,color]
+upload-button: focused=true changed=[outlineColor,borderColor,backgroundColor,color]
 datepicker-input: focused=true changed=[]
 native-button: focused=true changed=[outlineStyle,outlineWidth,outlineColor]
 nav-link: focused=true changed=[outlineStyle,outlineWidth,outlineColor]
@@ -249,4 +245,4 @@ $ npm run build                          # 生产构建
 3. **P1**：A11Y-001 / 002 —— 调整主题色，一处改动可覆盖全部页面。
 4. **P1**：A11Y-003 / 004 / 010 —— 表单语义与键盘等价路径。
 5. **P2**：A11Y-011 / 012 —— 全局 `:focus-visible` 样式，一次覆盖所有 TDesign 控件。
-6. 建议把本次的 axe 扫描与键盘断言脚本接入 CI，作为后续迭代的无障碍回归门禁（脚本已随仓库提供，可直接改造为 CI 步骤）。
+6. 建议把本次的 axe 扫描、键盘断言与声明对账脚本（`workbench/scripts/`）接入 CI，作为后续迭代的无障碍回归门禁。

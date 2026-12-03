@@ -5,4 +5,4 @@ playwright: 1.63.0
 axe-core: 4.14.1
 @axe-core/playwright: 4.14.1
 lighthouse: 12.8.2
-collected_at: 2026-12-03T11:37:19Z
+collected_at: 2026-12-03T12:03:56Z

@@ -1,20 +1,15 @@
 ### command: node workbench/scripts/scan.mjs
-### started_at: 2026-12-03T11:37:20Z
-node:internal/modules/run_main:123
-    triggerUncaughtException(
-    ^
-
-page.goto: Timeout 30000ms exceeded.
-Call log:
-[2m  - navigating to "https://michaelyi07.github.io/member-space-a11y-audit/#/members", waiting until "networkidle"[22m
-
-    at D:\WorkBuddyProjects\clawhunt\deliverables\3233_a11y_audit\workbench\scripts\scan.mjs:33:14 {
-  log: [
-    '  - navigating to "https://michaelyi07.github.io/member-space-a11y-audit/#/members", waiting until "networkidle"'
-  ],
-  name: 'TimeoutError'
-}
-
-Node.js v22.22.2
-### exit_code: 1
-### finished_at: 2026-12-03T11:37:57Z
+### started_at: 2026-12-03T12:03:57Z
+members: violations=2 incomplete=0 rules=[color-contrast,select-name]
+member-360: violations=2 incomplete=0 rules=[color-contrast,select-name]
+sop-exec: violations=2 incomplete=0 rules=[color-contrast,select-name]
+opportunity-kanban: violations=2 incomplete=0 rules=[color-contrast,select-name]
+bd-funnel: violations=2 incomplete=1 rules=[color-contrast,select-name]
+quotation: violations=2 incomplete=0 rules=[color-contrast,select-name]
+room-status: violations=2 incomplete=0 rules=[color-contrast,select-name]
+dashboard: violations=2 incomplete=0 rules=[color-contrast,select-name]
+settings: violations=2 incomplete=0 rules=[color-contrast,select-name]
+messages: violations=2 incomplete=0 rules=[color-contrast,select-name]
+DONE
+### exit_code: 0
+### finished_at: 2026-12-03T12:04:15Z

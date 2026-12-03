@@ -19,8 +19,7 @@
 | A11Y-008 | 2.4.3 Focus Order（关联实践项） | Moderate | 模态弹窗打开期间，Tab 第 3 步即逃逸到弹窗外的背景内容（无焦点约束） | 全部 10 页 | 人工走查（焦点轨迹） |
 | A11Y-009 | 2.1.1 Keyboard | Critical | kanban 卡片无键盘可达性，也无键盘替代路径 | 商机看板 | 人工走查（200 次 Tab 未聚焦到任一卡片） |
 | A11Y-010 | 2.1.1 Keyboard | Serious | 「拖拽（拖动调整顺序）」列表项无键盘替代路径 | 全部 10 页 | 人工走查 |
-| A11Y-011 | 2.4.7 Focus Visible / 1.4.11 Non-text Contrast | Serious | TDesign 默认按钮/上传触发按钮/日期输入框在键盘聚焦时无任何可见变化 | 全部 10 页 | 人工走查（聚焦前后样式 diff） |
-| A11Y-014 | 1.4.3 Contrast (Minimum) | Serious | TDesign outline 按钮在键盘聚焦态下文字对比度塌至 1.39:1（常态 5.803:1） | 全部 10 页 | 人工核算（聚焦态实测色值） |
+| A11Y-011 | 2.4.7 Focus Visible / 1.4.11 Non-text Contrast | Serious | TDesign 默认按钮/日期输入框在键盘聚焦时无任何可见变化 | 全部 10 页 | 人工走查（聚焦前后样式 diff，等动画稳定后采样） |
 | A11Y-012 | 2.4.7 Focus Visible / 1.4.11 Non-text Contrast | Moderate | 焦点指示器候选色与背景对比度需 ≥ 3:1（本项为修复配套约束） | 全部 10 页 | 人工核算 |
 | A11Y-013 | 1.3.1 Info and Relationships | Minor | 商机看板标题层级跳跃（h2 → h4，跳过 h3） | 商机看板 | Lighthouse heading-order |
 
@@ -124,25 +123,25 @@
 ## A11Y-011 TDesign 控件聚焦时无任何可见变化（Serious）
 
 - **WCAG SC**：2.4.7 Focus Visible — Level AA；1.4.11 Non-text Contrast — Level AA
-- **实测证据**：对同一控件分别采集「未聚焦」与「键盘聚焦后」的 computed style 并做 diff（`results/keyboard/focus_indicator_diff.json`）：
+- **实测证据**：对同一控件分别采集「未聚焦」与「键盘聚焦后」的 computed style 并做 diff（`results/keyboard/focus_indicator_diff.json`；**采样时序说明：TDesign 焦点样式带 CSS transition，探针在聚焦后等待 450ms 并二次采样确认稳定，避免读到过渡中间帧**）：
 
   | 控件 | Tab 可聚焦 | 聚焦后样式变化 | 判定 |
   |---|---|---|---|
   | TDesign 默认 Button（打开弹窗） | 是 | **无**（outline / box-shadow / border-color / background-color / color 全部未变） | 焦点不可见 → 违规 |
-  | TDesign Upload 触发按钮（选择文件） | 是 | **无** | 焦点不可见 → 违规 |
   | TDesign DatePicker 输入框 | 是 | **无** | 焦点不可见 → 违规 |
-  | TDesign outline Button（下载样例文件） | 是 | outlineColor / borderColor / backgroundColor / color 变化 | 有可见指示（但其焦点态文字对比度另见 A11Y-014） |
+  | TDesign outline Button（下载样例文件） | 是 | border/background 变为深色 rgb(36,36,36)、文字同色 | 有可见指示（稳定态文字与边框对比度 15.523:1，均达标） |
+  | TDesign Upload 触发按钮（选择文件） | 是 | 同上 | 有可见指示（同上） |
   | 原生 `<button>`（提交表单） | 是 | outline-style/width/color 变化（浏览器默认 1px rgb(16,16,16)） | 通过 |
   | 侧栏导航链接 | 是 | outline-style/width/color 变化 | 通过 |
 
-  即 **3 类控件**在键盘聚焦时没有任何可见反馈（逐页一致）。注意判定口径：Tab 序列逐停靠点只检查 outline/box-shadow（会漏掉 border/background 变化），控件级判定以聚焦前后 computed style diff 为准。
-- **组件文件**：`workbench/src/styles.css`（全文 **0 条** `:focus` 规则，未做主题层兜底）；触发点 `CheckZone.tsx:89`（DatePicker）、`:100`（Button）、`:108-118`（Upload）
+  即 **2 类控件**在键盘聚焦时没有任何可见反馈（逐页一致）。判定口径：控件级以聚焦前后 computed style diff 为准（Tab 序列逐停靠点只检查 outline/box-shadow，会漏掉 border/background 变化）。
+- **组件文件**：`workbench/src/styles.css`（全文 **0 条** `:focus` 规则，未做主题层兜底）；触发点 `CheckZone.tsx:89`（DatePicker）、`:100`（Button）
 - **修复建议**：在全局样式补统一的键盘焦点样式（仅键盘可见，避免鼠标点击也出现焦点框）：
   ```css
   :focus-visible { outline: 2px solid #0052d9; outline-offset: 2px; }
   ```
   并对 TDesign 组件容器补 `box-shadow` 兜底（部分组件内部元素会覆盖 outline）。焦点环颜色需满足 SC 1.4.11 的 3:1 要求：`#0052d9` 对白底为 **6.544:1** ✓。
-- **验证方式**：修复后重跑 `node workbench/scripts/focus_probe.mjs`，上述 3 类控件的 `changedProps` 应非空。
+- **验证方式**：修复后重跑 `node workbench/scripts/focus_probe.mjs`，上述 2 类控件的 `changedProps` 应非空。
 
 ## A11Y-012 焦点指示器与背景对比度约束（Moderate，修复配套）
 
@@ -164,25 +163,11 @@
 
 ---
 
-## A11Y-014 outline 按钮键盘聚焦态文字对比度塌陷（Serious）
-
-- **WCAG SC**：1.4.3 Contrast (Minimum) — Level AA
-- **实测证据**：TDesign outline Button（下载样例文件）在**键盘聚焦态**下，computed style 由「白字 + 实底 rgb(20,86,240)」变为「**灰字 rgb(145,145,145)** + 半透明底 rgba(20,86,240,0.498)」。按 WCAG 公式核算（`results/contrast/contrast_manual.json`）：
-  - 常态：白字 on rgb(20,86,240) = **5.803:1**（通过）
-  - 聚焦态：rgb(145,145,145) on 实际像素 rgb(138,171,248)（= rgba(20,86,240,0.498) 叠白底）= **1.390:1** → **不通过**（正文需 ≥4.5:1）
-  - 聚焦态边框（焦点指示器本体）rgb(83,116,193) vs 白底 = **4.530:1**（指示器本身满足 SC 1.4.11 的 3:1）
-  - 结论：**指示器看得见，但聚焦瞬间按钮文字几乎不可读**，键盘用户无法确认当前焦点在哪个控件上。
-- **组件文件**：`workbench/src/components/CheckZone.tsx:118`（`<Button variant="outline" onClick={onDownload} data-t="download-btn">`）；样式来自 TDesign 主题变量（可在 `workbench/src/styles.css` 覆盖）
-- **修复建议**：覆盖 TDesign 按钮的聚焦态文字色，使其在聚焦背景上仍 ≥4.5:1（例如聚焦态文字改为 `#ffffff` 保持实底，或把聚焦底色改为实色 + 深色文字）；若沿用半透明底，文字须重新取值以满足 4.5:1。
-- **验证方式**：修复后重跑 `node workbench/scripts/contrast_math.mjs`，`tdesign-outline-button-focus-text` 应由 FAIL 转 PASS（≥4.5:1），且 `focus_indicator_diff.json` 中该控件的 `color`/`backgroundColor` 取值需与文档一致。
-
----
-
 ## 修复优先级建议（按订单范围之外的落地节奏，供实施参考）
 
 1. **P0（影响全局可用性）**：A11Y-005、A11Y-006（读屏用户无法识别弹窗与表单错误；纯键盘完成表单受阻）。
 2. **P0**：A11Y-009（订单点名的 kanban 键盘替代，属功能性缺失）。
 3. **P1**：A11Y-001、A11Y-002（对比度，改主题变量一处可覆盖多页）。
 4. **P1**：A11Y-003、A11Y-004、A11Y-008、A11Y-010（表单语义、模态焦点约束与键盘等价路径）。
-5. **P2**：A11Y-011、A11Y-012、A11Y-014（全局焦点样式 + 聚焦态文字对比度，一次性覆盖所有 TDesign 控件）。
+5. **P2**：A11Y-011、A11Y-012（全局焦点样式，一次性覆盖所有 TDesign 控件）。
 6. **P3**：A11Y-013（标题层级，调整标签即可）。

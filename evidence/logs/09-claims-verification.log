@@ -1,0 +1,90 @@
+### command: node workbench/scripts/verify_claims.mjs
+### started_at: 2026-12-03T12:09:18Z
+交付声明 vs 原始数据 · 机械对账
+==============================================================================
+PASS  受审页数
+      期望=10 实际=10  来源=results/scan/_summary.json
+PASS  violation 节点总数
+      期望=21 实际=21  来源=results/scan/_summary.json
+PASS  critical 节点数
+      期望=11 实际=11  来源=results/scan/_summary.json
+PASS  serious 节点数
+      期望=10 实际=10  来源=results/scan/_summary.json
+PASS  incomplete 数
+      期望=1 实际=1  来源=results/scan/_summary.json
+PASS  axe 规则集合
+      期望=color-contrast,select-name 实际=color-contrast,select-name  来源=results/scan/_summary.json
+PASS  Lighthouse 最低分
+      期望=0.88 实际=0.88  来源=results/scan/_lighthouse_summary.json
+PASS  Lighthouse 最高分
+      期望=0.91 实际=0.91  来源=results/scan/_lighthouse_summary.json
+PASS  Lighthouse 增量规则
+      期望=heading-order 实际=heading-order  来源=results/scan/_lighthouse_summary.json
+PASS  逐页 Tab 停靠点
+      期望=31,22,26,22,22,21,23,22,24,22 实际=31,22,26,22,22,21,23,22,24,22  来源=results/keyboard/walkthrough_raw.json
+PASS  Esc 可关闭弹窗
+      期望=true 实际=true  来源=results/keyboard/walkthrough_raw.json
+PASS  纯键盘可完成弹窗操作
+      期望=true 实际=true  来源=results/keyboard/walkthrough_raw.json
+PASS  弹窗 role 属性缺失
+      期望=null 实际=null  来源=results/keyboard/walkthrough_raw.json
+PASS  弹窗 aria-modal 缺失
+      期望=null 实际=null  来源=results/keyboard/walkthrough_raw.json
+PASS  焦点进入弹窗容器
+      期望=true 实际=true  来源=results/keyboard/walkthrough_raw.json
+PASS  模态期间焦点逃逸到背景
+      期望=true 实际=true  来源=results/keyboard/walkthrough_raw.json
+PASS  看板卡片键盘不可达
+      期望=false 实际=false  来源=results/keyboard/walkthrough_raw.json
+PASS  看板卡片 tabIndex<0
+      期望=tabIndex<0 实际=tabIndex<0  来源=results/keyboard/walkthrough_raw.json
+PASS  表单错误无 live region
+      期望=0 实际=0  来源=results/sr/ax_tree_form_errors.json
+PASS  错误文本在 AX 树中为 StaticText（非 alert/status）
+      期望=true 实际=true  来源=results/sr/ax_tree_form_errors.json
+PASS  topbar-hint 实测对比度
+      期望=3.058 实际=3.058  来源=results/contrast/contrast_manual.json
+PASS  漏斗渐变起始端对比度
+      期望=3.894 实际=3.894  来源=results/contrast/contrast_manual.json
+PASS  漏斗渐变末端对比度
+      期望=2.488 实际=2.488  来源=results/contrast/contrast_manual.json
+PASS  顶栏文字候选色对比度
+      期望=5.766 实际=5.766  来源=results/contrast/contrast_manual.json
+PASS  无样式变化的 TDesign 控件类数（稳定态采样）
+      期望=2 实际=2  来源=results/keyboard/focus_indicator_diff.json
+PASS  按钮聚焦态文字对比度（稳定态）
+      期望=15.523 实际=15.523  来源=results/contrast/contrast_manual.json
+PASS  按钮聚焦态指示器对比度（稳定态）
+      期望=15.523 实际=15.523  来源=results/contrast/contrast_manual.json
+PASS  问题清单条数
+      期望=12 实际=12  来源=issues.md
+PASS  问题编号连续且唯一
+      期望=true 实际=true  来源=issues.md
+PASS  报告声明问题数
+      期望=12 类问题 实际=12 类问题  来源=report.md
+PASS  正文声明问题数
+      期望=12 类问题 实际=12 类问题  来源=solution_text.txt
+PASS  报告不残留"Esc 不关闭"表述
+      期望=无 实际=无  来源=report/issues/body
+PASS  正文不残留 A11Y-007/A11Y-014 编号
+      期望=无 实际=无  来源=report/issues/body
+FAIL  文档点名的文件全部在 git ls-files 中
+      期望=0 实际=1  来源=README.md|evidence/logs/09-claims-verification.log
+PASS  交付正文字符数 ≤ 10000
+      期望=true 实际=true  来源=实际 7749
+PASS  禁词扫描：本机地址
+      期望=0 实际=0  来源=clean
+PASS  禁词扫描：网盘/提取码
+      期望=0 实际=0  来源=clean
+PASS  禁词扫描：预期输出措辞
+      期望=0 实际=0  来源=clean
+PASS  禁词扫描：真实客户名占位
+      期望=0 实际=0  来源=clean
+PASS  公开仓库文档不含平台工单号
+      期望=0 实际=0  来源=clean
+PASS  公开仓库文档不含平台工单编码
+      期望=0 实际=0  来源=clean
+==============================================================================
+TOTAL 41 / PASS 40 / FAIL 1
+### exit_code: 1
+### finished_at: 2026-12-03T12:09:20Z

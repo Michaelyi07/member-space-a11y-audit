@@ -41,4 +41,5 @@ run 05-ax-tree.log         node workbench/scripts/ax_tree.mjs
 run 06-contrast-math.log   node workbench/scripts/contrast_math.mjs
 run 07-build.log           bash -c "cd workbench && npm run build"
 run 08-build-records.log   node workbench/scripts/build_records.mjs
+run 09-claims-verification.log node workbench/scripts/verify_claims.mjs
 echo "ALL DONE"

@@ -1,7 +1,7 @@
 {
   "page": "quotation",
   "url": "https://michaelyi07.github.io/member-space-a11y-audit/#/quotation",
-  "scanned_at": "2026-12-03T11:11:06.699Z",
+  "scanned_at": "2026-12-03T12:04:09.761Z",
   "tool": {
     "name": "@axe-core/playwright",
     "engine": {
@@ -30,7 +30,7 @@
       "orientationAngle": 0,
       "orientationType": "landscape-primary"
     },
-    "timestamp": "2026-12-03T11:11:05.881Z",
+    "timestamp": "2026-12-03T12:04:09.240Z",
     "url": "https://michaelyi07.github.io/member-space-a11y-audit/#/quotation",
     "toolOptions": {
       "runOnly": {

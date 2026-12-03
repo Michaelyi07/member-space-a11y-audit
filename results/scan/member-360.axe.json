@@ -1,7 +1,7 @@
 {
   "page": "member-360",
   "url": "https://michaelyi07.github.io/member-space-a11y-audit/#/member-360",
-  "scanned_at": "2026-12-03T11:11:00.077Z",
+  "scanned_at": "2026-12-03T12:04:04.942Z",
   "tool": {
     "name": "@axe-core/playwright",
     "engine": {
@@ -30,7 +30,7 @@
       "orientationAngle": 0,
       "orientationType": "landscape-primary"
     },
-    "timestamp": "2026-12-03T11:10:59.286Z",
+    "timestamp": "2026-12-03T12:04:04.413Z",
     "url": "https://michaelyi07.github.io/member-space-a11y-audit/#/member-360",
     "toolOptions": {
       "runOnly": {

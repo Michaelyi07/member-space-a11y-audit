@@ -1,5 +1,5 @@
 ### command: bash -c cd workbench && npm run build
-### started_at: 2026-12-03T11:16:58Z
+### started_at: 2026-12-03T12:08:17Z
 
 > workbench-a11y-audit@1.0.0 build
 > vite build
@@ -17,6 +17,6 @@ computing gzip size...
 - Using dynamic import() to code-split the application
 - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 1m 38s[39m
+[32m✓ built in 49.89s[39m
 ### exit_code: 0
-### finished_at: 2026-12-03T11:18:53Z
+### finished_at: 2026-12-03T12:09:16Z
